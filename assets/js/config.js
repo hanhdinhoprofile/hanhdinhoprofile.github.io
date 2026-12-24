@@ -10,7 +10,7 @@ window.PORTFOLIO_CONFIG = {
   brandName: 'Hạnh Đinho',
   englishName: 'Hanh Dinh',
   role: 'Full-stack Developer',
-  subRole: 'Làm web trọn gói • Hà Nội',
+  subRole: 'Web, Tool & Giải pháp AI • Remote toàn quốc',
   slogan: 'Code. Create. Inspire.',
 
   // Đổi thành true khi bạn sẵn sàng nhận cơ hội mới
@@ -21,7 +21,7 @@ window.PORTFOLIO_CONFIG = {
   isEmailPlaceholder: false,
   phone: '0357158197',
   location: 'Hà Nội, Việt Nam',
-  currentJobPeriod: '[Tháng/Năm bắt đầu] – Hiện tại',
+  currentJobPeriod: '+2 năm kinh nghiệm • Hiện tại',
 
   // Mạng xã hội (để chuỗi rỗng "" nếu chưa muốn gắn liên kết)
   socials: {
@@ -34,7 +34,7 @@ window.PORTFOLIO_CONFIG = {
   cvPath: 'assets/cv/hanh-dinh-cv.pdf',
 
   // Website & SEO
-  websiteUrl: 'https://hanhdinho5.github.io',
+  websiteUrl: 'https://hanhdinhoprofile.github.io',
   seo: {
     title: 'Hạnh Đinho (Hanh Dinh) — Full-stack Developer',
     description:

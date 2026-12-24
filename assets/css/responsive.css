@@ -20,10 +20,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero-slogan-mark {
     right: 0;
   }
@@ -90,10 +86,15 @@
 
   .hero-badges-top,
   .hero-title,
-  .hero-tech-list,
+  .hero-solutions__list,
   .hero-actions,
   .social-row {
     justify-content: center;
+  }
+
+  .hero-solutions {
+    margin-inline: auto;
+    text-align: center;
   }
 
   .hero-desc {
@@ -184,14 +185,23 @@
     font-size: 0.95rem;
   }
 
-  .hero-tech-list {
-    gap: 0.42rem;
+  .hero-solutions {
     margin-top: 1.25rem;
   }
 
-  .tech-pill {
-    padding: 0.36rem 0.74rem;
+  .hero-solutions__list {
+    gap: 0.42rem;
+  }
+
+  .solution-pill {
+    padding: 0.36rem 0.72rem;
     font-size: 0.78rem;
+  }
+
+  .solution-pill svg,
+  .solution-pill i {
+    width: 13px;
+    height: 13px;
   }
 
   .hero-actions {
@@ -325,31 +335,57 @@
     min-height: 44px;
   }
 
-  .projects-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    gap: 0.9rem;
-    padding-bottom: 0.35rem;
-    scrollbar-width: none;
+  .projects-scroll-hint {
+    margin-top: -0.75rem;
+    margin-bottom: 1.1rem;
   }
 
-  .projects-grid::-webkit-scrollbar {
+  .projects-stack {
+    --stack-base: calc(var(--header-height) + 8px);
+    --stack-step: 28px;
+    gap: 1.45rem;
+  }
+
+  .project-card__peek {
+    height: var(--stack-step);
+    min-height: 28px;
+    padding: 0 0.95rem;
+  }
+
+  .project-card__peek-cat {
     display: none;
   }
 
-  .project-card {
-    flex: 0 0 88%;
-    scroll-snap-align: center;
+  .project-card__layout {
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+    padding: 0.9rem;
   }
 
-  .project-card:hover {
-    transform: none;
+  .project-card__media {
+    order: -1;
   }
 
-  .carousel-controls {
-    display: flex;
+  .project-card__title {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card__desc {
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-card__highlights {
+    gap: 0.36rem;
+  }
+
+  .project-card__highlights li {
+    font-size: 0.82rem;
+  }
+
+  .project-action-btn--primary {
+    flex: 1;
   }
 
   /* Experience Mobile */

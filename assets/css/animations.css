@@ -1,27 +1,321 @@
 /* ============================================================
    ANIMATIONS & MOTION SYSTEM
-   Restrained, cinematic, honors prefers-reduced-motion.
+   Cinematic, lively, GPU-accelerated, honors prefers-reduced-motion.
    ============================================================ */
 
-/* Scroll reveal */
+/* ---------- Ambient Live Background ---------- */
+@keyframes ambientDriftTop {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-42px, 34px, 0) scale(1.08); }
+}
+
+@keyframes ambientDriftMid {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(54px, -28px, 0) scale(1.1); }
+}
+
+@keyframes ambientDriftBottom {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-36px, -30px, 0) scale(1.07); }
+}
+
+.ambient-glow--top {
+  animation: ambientDriftTop 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-glow--mid {
+  animation: ambientDriftMid 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-glow--bottom {
+  animation: ambientDriftBottom 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes ribbonSway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.72; }
+  50% { transform: translate3d(20px, -14px, 0) rotate(2deg); opacity: 1; }
+}
+
+.hero-aurora__ribbon--1 {
+  animation: ribbonSway 11s ease-in-out infinite;
+}
+
+.hero-aurora__ribbon--2 {
+  animation: ribbonSway 14s ease-in-out 1.2s infinite reverse;
+}
+
+/* Flowing liquid gradient shimmer on Hero Last Name */
+@keyframes gradientShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-title__last {
+  background-size: 220% 220%;
+  animation: gradientShimmer 6.5s ease-in-out infinite;
+}
+
+/* Breathing emerald aura behind portrait */
+@keyframes glowBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.hero-portrait-glow {
+  animation: glowBreathe 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ---------- Grand Hero Load Choreography ---------- */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.98);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroPortraitIn {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 34px, 0) scale(0.94);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes sloganSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-badges-top {
+  animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards;
+}
+
+.hero-title {
+  animation: heroRise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards;
+}
+
+.hero-role {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s backwards;
+}
+
+.hero-subrole {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+}
+
+.hero-desc {
+  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.38s backwards;
+}
+
+.hero-solutions__label {
+  animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
+}
+
+.hero-solutions__list .solution-pill {
+  animation: heroPop 0.52s cubic-bezier(0.16, 1, 0.3, 1) calc(0.48s + var(--i, 0) * 40ms) backwards;
+}
+
+.hero-actions {
+  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.78s backwards;
+}
+
+.social-row .social-btn {
+  animation: heroPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(0.86s + var(--i, 0) * 55ms) backwards;
+}
+
+.hero-stats {
+  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 1.02s backwards;
+}
+
+.hero-portrait-frame {
+  animation: heroPortraitIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.18s backwards;
+}
+
+.hero-slogan-mark {
+  animation: sloganSlideIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;
+}
+
+/* ---------- Directional Scroll Reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 32px, 0) scale(0.975);
+  filter: blur(5px);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.72s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--delay, 0ms);
-  will-change: opacity, transform;
+  will-change: opacity, transform, filter;
+}
+
+.reveal.reveal--left {
+  transform: translate3d(-38px, 14px, 0) scale(0.98);
+}
+
+.reveal.reveal--right {
+  transform: translate3d(38px, 14px, 0) scale(0.98);
+}
+
+.reveal.reveal--zoom {
+  transform: translate3d(0, 22px, 0) scale(0.93);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
 }
 
 /* Fallback when JS is disabled */
 .no-js .reveal {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+
+/* Staggered child cascade when a parent reveal enters */
+.reveal .fact-item,
+.reveal .timeline-item {
+  opacity: 0;
+  transform: translate3d(20px, 12px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.reveal.is-visible .fact-item,
+.reveal.is-visible .timeline-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal.is-visible .fact-item:nth-child(1),
+.reveal.is-visible .timeline-item:nth-child(1) { transition-delay: 80ms; }
+.reveal.is-visible .fact-item:nth-child(2),
+.reveal.is-visible .timeline-item:nth-child(2) { transition-delay: 170ms; }
+.reveal.is-visible .fact-item:nth-child(3),
+.reveal.is-visible .timeline-item:nth-child(3) { transition-delay: 260ms; }
+
+.reveal.is-visible .fact-item:hover {
+  transform: translate3d(5px, 0, 0);
+  transition-delay: 0ms;
+}
+
+/* ---------- Primary Button Shimmer Sweep ---------- */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  left: 150%;
+}
+
+/* ---------- Interactive Cursor Spotlight on Cards ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .skill-card,
+  .service-card,
+  .fact-item,
+  .timeline-card,
+  .contact-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before,
+  .service-card::before,
+  .fact-item::before,
+  .timeline-card::before,
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(56, 229, 140, 0.12),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  [data-theme="light"] .skill-card::before,
+  [data-theme="light"] .service-card::before,
+  [data-theme="light"] .fact-item::before,
+  [data-theme="light"] .timeline-card::before,
+  [data-theme="light"] .contact-card::before {
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(11, 159, 92, 0.09),
+      transparent 65%
+    );
+  }
+
+  .skill-card:hover::before,
+  .service-card:hover::before,
+  .fact-item:hover::before,
+  .timeline-card:hover::before,
+  .contact-card:hover::before {
+    opacity: 1;
+  }
+
+  .skill-card > *,
+  .service-card > *,
+  .fact-item > *,
+  .timeline-card > *,
+  .contact-card > * {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 /* Gentle hero greeting wave (plays twice on load, not distracting loop) */
@@ -36,22 +330,22 @@
 .wave-hand {
   display: inline-block;
   transform-origin: 70% 70%;
-  animation: wave 1.6s ease-in-out 0.45s 2;
+  animation: wave 1.6s ease-in-out 0.6s 2;
 }
 
 /* Subtle float on hero code badge and diamonds */
 @keyframes subtleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
 }
 
 @keyframes diamondFloat {
   0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.72; }
-  50% { transform: rotate(45deg) translate(-4px, -6px); opacity: 1; }
+  50% { transform: rotate(45deg) translate(-5px, -8px); opacity: 1; }
 }
 
 .hero-code-badge {
-  animation: subtleFloat 5.5s ease-in-out infinite;
+  animation: subtleFloat 5.2s ease-in-out infinite;
 }
 
 .hero-diamond--1 {
@@ -80,16 +374,19 @@
 @keyframes cardFadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(20px) scale(0.98);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
+.project-stack-item.is-entering,
 .project-card.is-entering {
-  animation: cardFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: cardFadeUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 /* Toasts */
@@ -121,16 +418,36 @@
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal .fact-item,
+  .reveal .timeline-item {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 
+  .ambient-glow,
+  .hero-aurora__ribbon,
+  .hero-title__last,
+  .hero-portrait-glow,
+  .hero-badges-top,
+  .hero-title,
+  .hero-role,
+  .hero-subrole,
+  .hero-desc,
+  .hero-solutions__label,
+  .hero-solutions__list .solution-pill,
+  .hero-actions,
+  .social-row .social-btn,
+  .hero-stats,
+  .hero-portrait-frame,
+  .hero-slogan-mark,
   .wave-hand,
   .hero-code-badge,
   .hero-diamond,
   .availability-badge__dot,
+  .project-stack-item.is-entering,
   .project-card.is-entering,
   .toast,
   .toast.is-leaving {

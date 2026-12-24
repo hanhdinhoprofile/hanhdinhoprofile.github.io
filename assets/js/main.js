@@ -258,13 +258,14 @@
       }
     });
 
-    // Keep job period placeholder synced cleanly in VI/EN
+    // Keep job period synced cleanly in VI/EN
     const periodEl = $('[data-bind="currentJobPeriod"]');
     if (periodEl) {
       const cfgPeriod = CONFIG.currentJobPeriod || '';
       if (currentLang === 'en' && cfgPeriod.includes('Hiện tại')) {
         periodEl.textContent = cfgPeriod
           .replace('[Tháng/Năm bắt đầu]', '[Start Month/Year]')
+          .replace('năm kinh nghiệm', 'years experience')
           .replace('Hiện tại', 'Present');
       } else {
         periodEl.textContent = cfgPeriod || lookup('exp.jobPeriodFallback');
@@ -369,18 +370,28 @@
   function initNavigation() {
     const header = $('#site-header');
     const progressBar = $('#scroll-progress-bar');
+    const floatingTopBtn = $('#floating-top-btn');
+    const floatingTopProgress = $('#floating-top-progress');
+    const ringCircumference = 2 * Math.PI * 22;
     const navLinks = $$('.nav-link, .mobile-nav-link');
-    const sections = $$('main section[id], #experience, #services');
+    const sections = $$('main section[id]');
 
     function onScroll() {
       const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+
       if (header) {
         header.classList.toggle('is-scrolled', scrollY > 18);
       }
       if (progressBar) {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
         progressBar.style.width = `${pct}%`;
+      }
+      if (floatingTopBtn) {
+        floatingTopBtn.classList.toggle('is-visible', scrollY > 360);
+      }
+      if (floatingTopProgress) {
+        floatingTopProgress.style.strokeDashoffset = `${ringCircumference * (1 - pct / 100)}`;
       }
     }
 
@@ -442,6 +453,45 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+    if (floatingTopBtn) {
+      floatingTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
+
+  /* ========== SCROLL REVEAL & MOTION POLISH ========== */
+  function initMotionPolish() {
+    // Assign stagger indices to hero pills & social icons for cascading load entrance
+    $$('.hero-solutions__list .solution-pill').forEach((el, i) => {
+      el.style.setProperty('--i', String(i));
+    });
+    $$('.social-row .social-btn').forEach((el, i) => {
+      el.style.setProperty('--i', String(i));
+    });
+
+    // Apply directional reveal variants for cinematic scroll entrances
+    $$('.about-bio, .timeline').forEach((el) => el.classList.add('reveal--left'));
+    $$('.about-media, .about-facts').forEach((el) => el.classList.add('reveal--right'));
+    $$('.contact-shell, .service-visual').forEach((el) => el.classList.add('reveal--zoom'));
+
+    // Subtle cursor-following emerald spotlight on interactive cards (desktop only)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const spotlightCards = $$('.skill-card, .service-card, .fact-item, .timeline-card, .contact-card');
+      spotlightCards.forEach((card) => {
+        card.addEventListener(
+          'pointermove',
+          (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+            card.style.setProperty('--my', `${y.toFixed(1)}%`);
+          },
+          { passive: true }
+        );
+      });
+    }
   }
 
   /* ========== SCROLL REVEAL ========== */
@@ -463,7 +513,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -510,14 +560,66 @@
   function initProjects() {
     const grid = $('#projects-grid');
     const filterContainer = $('#project-filters');
-    const prevBtn = $('#projects-prev');
-    const nextBtn = $('#projects-next');
-    const dotsContainer = $('#projects-dots');
     const modal = $('#project-modal');
 
     if (!grid) return;
 
     let lastTriggerEl = null;
+    let stackRafId = null;
+
+    function updateStackDepth() {
+      stackRafId = null;
+      const items = $$('.project-stack-item', grid);
+      if (!items.length) return;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach((item) => {
+          const card = $('.project-card', item);
+          if (card) {
+            card.style.setProperty('--stack-scale', '1');
+            card.style.setProperty('--stack-dim', '0');
+          }
+        });
+        return;
+      }
+
+      const baseTop = parseFloat(getComputedStyle(items[0]).top) || 88;
+      const stepPx = items.length > 1
+        ? Math.max((parseFloat(getComputedStyle(items[1]).top) || baseTop + 20) - baseTop, 10)
+        : 20;
+
+      const rects = items.map((item) => item.getBoundingClientRect());
+      const heights = items.map((item) => item.offsetHeight || rects[0].height || 360);
+
+      for (let i = 0; i < items.length; i += 1) {
+        const card = $('.project-card', items[i]);
+        if (!card) continue;
+
+        let coveredDepth = 0;
+        const rectI = rects[i];
+        const travel = Math.max(heights[i] - stepPx, 120);
+
+        for (let j = i + 1; j < items.length; j += 1) {
+          const rectJ = rects[j];
+          const stickyTopJ = baseTop + j * stepPx;
+          // Progress from 0 (when card j starts overlapping card i) to 1 (when card j hits its sticky offset)
+          if (rectJ.top < rectI.bottom) {
+            const p = (rectI.bottom - rectJ.top) / Math.max(rectI.bottom - stickyTopJ, travel);
+            coveredDepth += Math.max(0, Math.min(1, p));
+          }
+        }
+
+        const scale = 1 - Math.min(coveredDepth * 0.015, 0.1);
+        const dim = Math.min(coveredDepth * 0.05, 0.28);
+        card.style.setProperty('--stack-scale', scale.toFixed(4));
+        card.style.setProperty('--stack-dim', dim.toFixed(3));
+      }
+    }
+
+    function scheduleStackUpdate() {
+      if (stackRafId !== null) return;
+      stackRafId = window.requestAnimationFrame(updateStackDepth);
+    }
 
     function renderProjects(filter) {
       currentProjectFilter = filter;
@@ -527,56 +629,64 @@
 
       if (!filtered.length) {
         grid.innerHTML = `<div class="projects-empty">${escapeHtml(lookup('projects.empty'))}</div>`;
-        updateCarouselDots(0);
         return;
       }
 
-      const detailLabel = lookup('projects.detailBtn');
       const demoLabel = lookup('projects.demoBtn');
 
       grid.innerHTML = filtered
         .map((rawProject, idx) => {
           const project = getLocalizedProject(rawProject);
-          const tags = (project.technologies || [])
-            .map((t) => `<li class="project-tech-tag">${escapeHtml(t)}</li>`)
-            .join('');
+          const num = String(idx + 1).padStart(2, '0');
+          const overview = (project.details && project.details.overview) || project.description;
+          const highlights = (project.details && project.details.highlights) || [];
+
+          const highlightsHtml = highlights.length
+            ? `<ul class="project-card__highlights">${highlights
+                .map((item) => `<li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>${escapeHtml(item)}</span></li>`)
+                .join('')}</ul>`
+            : '';
 
           const demoBtn = project.demoUrl
-            ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--subtle" aria-label="${escapeHtml(demoLabel)} ${escapeHtml(project.title)}"><i data-lucide="external-link" aria-hidden="true"></i><span>${escapeHtml(demoLabel)}</span></a>`
+            ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--primary" aria-label="${escapeHtml(demoLabel)} ${escapeHtml(project.title)}"><i data-lucide="external-link" aria-hidden="true"></i><span>${escapeHtml(demoLabel)}</span></a>`
             : '';
 
           const githubBtn = project.githubUrl
-            ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--subtle" aria-label="GitHub ${escapeHtml(project.title)}"><i data-lucide="github" aria-hidden="true"></i></a>`
+            ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--subtle" aria-label="GitHub ${escapeHtml(project.title)}"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a>`
             : '';
 
+          const actionsHtml = `<div class="project-card__actions">
+            <button type="button" class="project-action-btn" data-open-modal="${escapeHtml(project.id)}" aria-haspopup="dialog">
+              ${escapeHtml(lookup('projects.detailBtn'))} <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>${demoBtn}${githubBtn}
+          </div>`;
+
           return `
-            <article class="project-card is-entering" style="animation-delay: ${idx * 65}ms" data-project-id="${escapeHtml(project.id)}">
-              <button type="button" class="project-card__media" data-open-modal="${escapeHtml(project.id)}" aria-label="${escapeHtml(detailLabel)} ${escapeHtml(project.title)}">
-                <img
-                  src="${escapeHtml(project.image)}"
-                  alt="${escapeHtml(project.imageAlt || project.title)}"
-                  width="640"
-                  height="360"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <span class="project-card__expand" aria-hidden="true">
-                  <i data-lucide="arrow-up-right"></i>
-                </span>
-              </button>
-              <div class="project-card__body">
-                <p class="project-card__category">${escapeHtml(project.categoryLabel || '')}</p>
-                <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
-                <p class="project-card__desc">${escapeHtml(project.description)}</p>
-                <p class="project-card__role">${escapeHtml(project.role || '')}</p>
-                <ul class="project-card__tech">${tags}</ul>
-                <div class="project-card__actions">
-                  <button type="button" class="project-action-btn project-action-btn--primary" data-open-modal="${escapeHtml(project.id)}">
-                    <span>${escapeHtml(detailLabel)}</span>
-                    <i data-lucide="eye" aria-hidden="true"></i>
-                  </button>
-                  ${demoBtn}
-                  ${githubBtn}
+            <article class="project-stack-item is-entering" style="--stack-idx: ${idx}; animation-delay: ${Math.min(idx * 45, 270)}ms" data-project-id="${escapeHtml(project.id)}">
+              <div class="project-card">
+                <button type="button" class="project-card__peek" data-scroll-stack="${idx}" aria-label="${escapeHtml(project.title)}">
+                  <span class="project-card__num">${num}</span>
+                  <span class="project-card__peek-title">${escapeHtml(project.title)}</span>
+                  <span class="project-card__peek-cat">${escapeHtml(project.categoryLabel || '')}</span>
+                </button>
+                <div class="project-card__layout">
+                  <div class="project-card__body">
+                    <p class="project-card__category">${escapeHtml(project.categoryLabel || '')}</p>
+                    <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
+                    <p class="project-card__desc">${escapeHtml(overview)}</p>
+                    ${highlightsHtml}
+                    ${actionsHtml}
+                  </div>
+                  <div class="project-card__media">
+                    <img
+                      src="${escapeHtml(project.image)}"
+                      alt="${escapeHtml(project.imageAlt || project.title)}"
+                      width="800"
+                      height="450"
+                      loading="${idx < 2 ? 'eager' : 'lazy'}"
+                      decoding="async"
+                    >
+                  </div>
                 </div>
               </div>
             </article>
@@ -585,66 +695,32 @@
         .join('');
 
       refreshIcons();
-      grid.scrollLeft = 0;
-      updateCarouselDots(filtered.length);
+      scheduleStackUpdate();
     }
 
     rerenderProjectsFn = renderProjects;
 
-    function updateCarouselDots(count) {
-      if (!dotsContainer) return;
-      if (count <= 1) {
-        dotsContainer.innerHTML = '';
-        return;
+    window.addEventListener('scroll', scheduleStackUpdate, { passive: true });
+    window.addEventListener('resize', scheduleStackUpdate, { passive: true });
+
+    grid.addEventListener('click', (e) => {
+      const peekBtn = e.target.closest('[data-scroll-stack]');
+      if (!peekBtn) return;
+      const idx = Number(peekBtn.getAttribute('data-scroll-stack'));
+      const items = $$('.project-stack-item', grid);
+      if (Number.isNaN(idx) || idx < 0 || idx >= items.length) return;
+
+      const gridRect = grid.getBoundingClientRect();
+      const gridTopDoc = gridRect.top + window.scrollY;
+      const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+      let naturalOffset = 0;
+      for (let k = 0; k < idx; k += 1) {
+        naturalOffset += items[k].offsetHeight + gap;
       }
-      dotsContainer.innerHTML = Array.from({ length: count })
-        .map(
-          (_, i) =>
-            `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${i + 1}"></button>`
-        )
-        .join('');
-
-      $$('.carousel-dot', dotsContainer).forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const idx = Number(dot.getAttribute('data-slide'));
-          const card = $$('.project-card', grid)[idx];
-          if (card) {
-            grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft, behavior: 'smooth' });
-          }
-        });
-      });
-    }
-
-    grid.addEventListener(
-      'scroll',
-      () => {
-        const cards = $$('.project-card', grid);
-        if (!cards.length || !dotsContainer) return;
-        const center = grid.scrollLeft + grid.clientWidth / 2;
-        let closestIdx = 0;
-        let minDist = Infinity;
-        cards.forEach((card, i) => {
-          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-          const dist = Math.abs(cardCenter - center);
-          if (dist < minDist) {
-            minDist = dist;
-            closestIdx = i;
-          }
-        });
-        $$('.carousel-dot', dotsContainer).forEach((dot, i) => {
-          dot.classList.toggle('is-active', i === closestIdx);
-        });
-      },
-      { passive: true }
-    );
-
-    function scrollCarousel(dir) {
-      const card = $('.project-card', grid);
-      const step = card ? card.offsetWidth + 16 : 300;
-      grid.scrollBy({ left: dir * step, behavior: 'smooth' });
-    }
-    if (prevBtn) prevBtn.addEventListener('click', () => scrollCarousel(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => scrollCarousel(1));
+      const itemStickyTop = parseFloat(getComputedStyle(items[idx]).top) || 88;
+      const targetScrollY = Math.max(0, gridTopDoc + naturalOffset - itemStickyTop);
+      window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+    });
 
     if (filterContainer) {
       $$('.filter-btn', filterContainer).forEach((btn) => {
@@ -682,28 +758,28 @@
 
       $('#modal-tech').innerHTML = (project.technologies || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
 
-      $('#modal-disclaimer').textContent =
-        (project.details && project.details.note) || lookup('projects.modalDefaultNote');
+      const note = $('#modal-disclaimer');
+      note.textContent = project.details?.note || '';
+      note.hidden = !note.textContent;
+      $('#modal-role').hidden = !project.role;
 
       const actionsEl = $('#modal-actions');
       const demoAction = project.demoUrl
         ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>${escapeHtml(lookup('projects.modalDemoLive'))}</span><i data-lucide="external-link" aria-hidden="true"></i></a>`
-        : `<button type="button" class="btn btn-outline btn-disabled" aria-disabled="true" data-unconfigured-btn="${escapeHtml(lookup('projects.modalDemoLabel'))}"><span>${escapeHtml(lookup('projects.modalDemoPending'))}</span><i data-lucide="clock" aria-hidden="true"></i></button>`;
+        : '';
 
       const repoAction = project.githubUrl
         ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass"><i data-lucide="github" aria-hidden="true"></i><span>${escapeHtml(lookup('projects.modalRepoLive'))}</span></a>`
-        : `<button type="button" class="btn btn-glass btn-disabled" aria-disabled="true" data-unconfigured-btn="${escapeHtml(lookup('projects.modalRepoLabel'))}"><i data-lucide="github" aria-hidden="true"></i><span>${escapeHtml(lookup('projects.modalRepoPending'))}</span></button>`;
+        : '';
 
-      actionsEl.innerHTML = `${demoAction}${repoAction}`;
-
-      $$('[data-unconfigured-btn]', actionsEl).forEach((b) => {
-        b.addEventListener('click', () => {
-          const fn = lookup('toasts.linkUnconfigured');
-          const lbl = b.getAttribute('data-unconfigured-btn');
-          showToast(typeof fn === 'function' ? fn(lbl) : lbl);
-        });
-      });
-
+      actionsEl.innerHTML = demoAction + repoAction;
+      const inquiry = document.createElement('a');
+      inquiry.className = 'btn btn-primary';
+      inquiry.href = CONFIG.socials.zalo;
+      inquiry.target = '_blank';
+      inquiry.rel = 'noopener';
+      inquiry.textContent = lookup('client.similar');
+      actionsEl.append(inquiry);
       refreshIcons();
       return true;
     }
@@ -813,14 +889,12 @@
     const fields = {
       name: $('#contact-name'),
       email: $('#contact-email'),
-      subject: $('#contact-subject'),
       message: $('#contact-message')
     };
 
     const errors = {
       name: $('#error-name'),
       email: $('#error-email'),
-      subject: $('#error-subject'),
       message: $('#error-message')
     };
 
@@ -837,10 +911,6 @@
       }
       if (key === 'email' && !EMAIL_REGEX.test(val)) {
         setError(key, lookup('validation.email'));
-        return false;
-      }
-      if (key === 'subject' && val.length < 3) {
-        setError(key, lookup('validation.subject'));
         return false;
       }
       if (key === 'message' && val.length < 10) {
@@ -880,7 +950,7 @@
 
       const name = fields.name.value.trim();
       const senderEmail = fields.email.value.trim();
-      const subject = fields.subject.value.trim();
+      const subject = lookup('client.subject');
       const message = fields.message.value.trim();
 
       const greetFn = lookup('mail.greeting');
@@ -976,6 +1046,7 @@
     initProjects();
     initCopyEmail();
     initContactForm();
+    initMotionPolish();
     initScrollReveal();
     initHeroParticles();
     initLanguage();
