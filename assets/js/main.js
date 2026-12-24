@@ -109,6 +109,8 @@
     }
 
     const email = CONFIG.email || '';
+    const phone = CONFIG.phone || '';
+    const phoneHref = phone.replace(/[^\d+]/g, '');
     const emailLink = $('#contact-email-link');
     if (emailLink) {
       emailLink.textContent = email || lookup('contact.notConfigured') || 'Chưa cấu hình';
@@ -136,6 +138,20 @@
               showToast(lookup('toasts.emailUnconfigured'));
             });
           }
+        }
+        return;
+      }
+
+      if (key === 'phone') {
+        const phoneLabelEl = $('[data-social-label="phone"]');
+        if (phone && phoneHref) {
+          el.setAttribute('href', `tel:${phoneHref}`);
+          el.removeAttribute('data-unconfigured');
+          if (phoneLabelEl) phoneLabelEl.textContent = phone;
+        } else {
+          el.removeAttribute('href');
+          el.setAttribute('data-unconfigured', 'true');
+          if (phoneLabelEl) phoneLabelEl.textContent = lookup('contact.notConfiguredHint') || 'Chưa cấu hình (config.js)';
         }
         return;
       }
@@ -259,6 +275,10 @@
     const socials = CONFIG.socials || {};
     $$('[data-social-label]').forEach((labelEl) => {
       const key = labelEl.getAttribute('data-social-label');
+      if (key === 'phone') {
+        labelEl.textContent = CONFIG.phone || lookup('contact.notConfiguredHint');
+        return;
+      }
       if (!socials[key]) {
         labelEl.textContent = lookup('contact.notConfiguredHint');
       }

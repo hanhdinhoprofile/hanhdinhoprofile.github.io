@@ -38,6 +38,7 @@ window.PORTFOLIO_I18N = {
       backToTop: 'Quay lên đầu trang',
       projectFilters: 'Lọc dự án theo nhóm',
       emailLink: 'Gửi Email',
+      phoneLink: 'Gọi điện thoại',
       heroPortraitAlt: 'Chân dung Hạnh Đinho — Full-stack Developer',
       aboutImgAlt: 'Góc làm việc lập trình hiện đại với màn hình hiển thị mã nguồn và ánh sáng xanh emerald',
       servicesImgAlt: 'Minh họa công nghệ phát triển web, API và tự động hóa AI'
@@ -69,10 +70,7 @@ window.PORTFOLIO_I18N = {
       factLocSub: 'Làm trực tiếp hoặc từ xa',
       factJobTitle: 'Công việc hiện tại',
       factJobVal: 'Full-stack Developer',
-      factJobSub: 'Công ty TNHH Tầm Nhìn Cộng (EyePlus Media)',
-      factFocusTitle: 'Mảng đang làm',
-      factFocusVal: 'Full-stack',
-      factFocusSub: 'Web, thanh toán, triển khai & tích hợp AI'
+      factJobSub: 'Web Development · App Development · AI Solutions · Automation · Game Development · API Integration · Deployment · SaaS · E-commerce · Backend Development'
     },
     skills: {
       eyebrow: '02. Năng lực',
@@ -176,6 +174,7 @@ window.PORTFOLIO_I18N = {
       subtitle: 'Có ý tưởng mới, cần sửa web hay tìm người làm chung dự án? Cứ nhắn mình qua email hoặc mạng xã hội bên dưới.',
       copy: 'Sao chép',
       copied: 'Đã sao chép!',
+      phoneLabel: 'Điện thoại',
       notConfigured: 'Chưa cấu hình',
       notConfiguredHint: 'Chưa cấu hình (config.js)',
       labelName: 'Họ và tên',
@@ -250,6 +249,7 @@ window.PORTFOLIO_I18N = {
       backToTop: 'Back to top',
       projectFilters: 'Filter projects by category',
       emailLink: 'Send Email',
+      phoneLink: 'Call phone',
       heroPortraitAlt: 'Portrait of Hanh Dinh — Full-stack Developer',
       aboutImgAlt: 'Modern developer workspace with code monitors and subtle emerald lighting',
       servicesImgAlt: 'Illustration of web development, APIs, and AI automation'
@@ -281,10 +281,7 @@ window.PORTFOLIO_I18N = {
       factLocSub: 'On-site or remote',
       factJobTitle: 'Current role',
       factJobVal: 'Full-stack Developer',
-      factJobSub: 'Tam Nhin Cong Co., Ltd. (EyePlus Media)',
-      factFocusTitle: 'Focus areas',
-      factFocusVal: 'Full-stack',
-      factFocusSub: 'Web, payments, deployment & AI'
+      factJobSub: 'Web Development · App Development · AI Solutions · Automation · Game Development · API Integration · Deployment · SaaS · E-commerce · Backend Development'
     },
     skills: {
       eyebrow: '02. Skills',
@@ -388,6 +385,7 @@ window.PORTFOLIO_I18N = {
       subtitle: 'Have a new idea, need a website fixed, or looking to collaborate? Reach out via email or any link below.',
       copy: 'Copy',
       copied: 'Copied!',
+      phoneLabel: 'Phone',
       notConfigured: 'Not configured',
       notConfiguredHint: 'Not configured (config.js)',
       labelName: 'Full name',

@@ -16,18 +16,18 @@ window.PORTFOLIO_CONFIG = {
   // Đổi thành true khi bạn sẵn sàng nhận cơ hội mới
   showAvailabilityBadge: false,
 
-  // Thông tin liên hệ (hãy thay bằng thông tin thật của bạn)
-  email: 'your-email@example.com',
-  isEmailPlaceholder: true,
-  phone: '[Số điện thoại của bạn]',
+  // Thông tin liên hệ
+  email: 'ahanhjr2002@gmail.com',
+  isEmailPlaceholder: false,
+  phone: '0357158197',
   location: 'Hà Nội, Việt Nam',
   currentJobPeriod: '[Tháng/Năm bắt đầu] – Hiện tại',
 
   // Mạng xã hội (để chuỗi rỗng "" nếu chưa muốn gắn liên kết)
   socials: {
     github: 'https://github.com/hanhdinho5',
-    linkedin: '', // Ví dụ: 'https://www.linkedin.com/in/ten-cua-ban'
-    facebook: ''  // Ví dụ: 'https://www.facebook.com/ten-cua-ban'
+    zalo: 'https://zalo.me/0357158197',
+    facebook: 'https://www.facebook.com/hanhro.ak'
   },
 
   // Đường dẫn CV PDF (đặt file tại assets/cv/hanh-dinh-cv.pdf)
