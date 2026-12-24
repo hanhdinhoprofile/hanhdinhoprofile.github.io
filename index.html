@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Hạnh Đinho (Hanh Dinh) — Full-stack Developer</title>
+  <meta name="description" content="Portfolio của Hạnh Đinho — Backend-oriented Full-stack Developer tập trung vào PHP, Laravel, MySQL, Redis, Docker và các công nghệ web hiện đại. Code. Create. Inspire.">
+  <meta name="keywords" content="Hạnh Đinho, Hanh Dinh, Full-stack Developer, Backend Developer, PHP, Laravel, MySQL, Redis, Docker, Vue.js, Portfolio">
+  <meta name="author" content="Hạnh Đinho">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070B10" id="meta-theme-color">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://hanhdinho5.github.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:url" content="https://hanhdinho5.github.io/">
+  <meta property="og:site_name" content="Hạnh Đinho Portfolio">
+  <meta property="og:title" content="Hạnh Đinho — Full-stack Developer">
+  <meta property="og:description" content="Backend-oriented Full-stack Developer xây dựng các ứng dụng web thực tế với PHP, Laravel và các công nghệ hiện đại. Code. Create. Inspire.">
+  <meta property="og:image" content="https://hanhdinho5.github.io/assets/images/og-image.webp">
+  <meta property="og:image:alt" content="Hạnh Đinho — Full-stack Developer Portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hạnh Đinho — Full-stack Developer">
+  <meta name="twitter:description" content="Backend-oriented Full-stack Developer tập trung vào PHP, Laravel và các hệ thống web ổn định. Code. Create. Inspire.">
+  <meta name="twitter:image" content="https://hanhdinho5.github.io/assets/images/og-image.webp">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B10'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338E58C' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M16 44V20h6v9h9v-9h6v24h-6v-9h-9v9h-6zm26 0V20h8c7.2 0 11 4.2 11 12s-3.8 12-11 12h-8zm6-5.4h2.1c3.8 0 5.6-2.3 5.6-6.6s-1.8-6.6-5.6-6.6H48v13.2z' fill='%2338E58C' transform='scale(0.84) translate(5,6)'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Manrope & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme flash before CSS renders -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('hd-theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F7FA' : '#070B10');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- Person JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hạnh Đinho",
+    "alternateName": "Hanh Dinh",
+    "jobTitle": "Full-stack Developer",
+    "description": "Backend-oriented Full-stack Developer tập trung vào PHP, Laravel và các công nghệ web hiện đại.",
+    "url": "https://hanhdinho5.github.io/",
+    "image": "https://hanhdinho5.github.io/assets/images/avatar.webp",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Công ty TNHH Tầm Nhìn Cộng (EyePlus Media)"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Đại học Công nghiệp Việt Hung"
+    },
+    "knowsAbout": ["PHP", "Laravel", "MySQL", "Redis", "Docker", "JavaScript", "Vue.js", "REST API"],
+    "sameAs": [
+      "https://github.com/hanhdinho5"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--mid"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- ========== HEADER / NAVIGATION ========== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Hạnh Đinho — Trang chủ">
+        <span class="brand-logo" aria-hidden="true">
+          <span class="brand-logo__h">H</span><span class="brand-logo__d">D</span>
+        </span>
+        <span class="brand-name" data-bind="brandName">Hạnh Đinho</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-section="home"><i data-lucide="home" class="nav-icon" aria-hidden="true"></i><span>Trang chủ</span></a></li>
+          <li><a href="#about" class="nav-link" data-section="about"><span>Giới thiệu</span></a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills"><span>Kỹ năng</span></a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects"><span>Dự án</span></a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience"><span>Kinh nghiệm</span></a></li>
+          <li><a href="#services" class="nav-link" data-section="services"><span>Dịch vụ</span></a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact"><span>Liên hệ</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Chuyển đổi giao diện sáng/tối" title="Chuyển đổi giao diện sáng/tối">
+          <i data-lucide="sun" class="theme-icon theme-icon--sun" aria-hidden="true"></i>
+          <i data-lucide="moon" class="theme-icon theme-icon--moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="assets/cv/hanh-dinh-cv.pdf" download class="btn btn-outline btn-sm header-cv-btn" id="header-cv-btn" data-bind-cv>
+          <span>Tải CV</span>
+          <i data-lucide="download" aria-hidden="true"></i>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll progress indicator -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+    <nav class="mobile-drawer__panel" aria-label="Menu di động">
+      <div class="mobile-drawer__header">
+        <a href="#home" class="brand" data-mobile-close>
+          <span class="brand-logo" aria-hidden="true">
+            <span class="brand-logo__h">H</span><span class="brand-logo__d">D</span>
+          </span>
+          <span class="brand-name" data-bind="brandName">Hạnh Đinho</span>
+        </a>
+        <button type="button" class="icon-btn" id="mobile-drawer-close" aria-label="Đóng menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link active" data-section="home"><i data-lucide="home" aria-hidden="true"></i><span>Trang chủ</span></a></li>
+        <li><a href="#about" class="mobile-nav-link" data-section="about"><i data-lucide="user" aria-hidden="true"></i><span>Giới thiệu</span></a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-section="skills"><i data-lucide="code-2" aria-hidden="true"></i><span>Kỹ năng</span></a></li>
+        <li><a href="#projects" class="mobile-nav-link" data-section="projects"><i data-lucide="folder-git-2" aria-hidden="true"></i><span>Dự án</span></a></li>
+        <li><a href="#experience" class="mobile-nav-link" data-section="experience"><i data-lucide="briefcase" aria-hidden="true"></i><span>Kinh nghiệm</span></a></li>
+        <li><a href="#services" class="mobile-nav-link" data-section="services"><i data-lucide="layers" aria-hidden="true"></i><span>Dịch vụ</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-section="contact"><i data-lucide="mail" aria-hidden="true"></i><span>Liên hệ</span></a></li>
+      </ul>
+
+      <div class="mobile-drawer__footer">
+        <a href="assets/cv/hanh-dinh-cv.pdf" download class="btn btn-primary btn-block" data-bind-cv data-mobile-close>
+          <span>Tải CV (PDF)</span>
+          <i data-lucide="download" aria-hidden="true"></i>
+        </a>
+        <p class="mobile-drawer__slogan" data-bind="slogan">Code. Create. Inspire.</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="main-content">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="hero-aurora__ribbon hero-aurora__ribbon--1"></span>
+        <span class="hero-aurora__ribbon hero-aurora__ribbon--2"></span>
+        <span class="hero-ring hero-ring--1"></span>
+        <span class="hero-ring hero-ring--2"></span>
+        <span class="hero-diamond hero-diamond--1"></span>
+        <span class="hero-diamond hero-diamond--2"></span>
+        <span class="hero-diamond hero-diamond--3"></span>
+        <canvas class="hero-particles" id="hero-particles"></canvas>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Hero Text Column -->
+        <div class="hero-content">
+          <div class="hero-badges-top">
+            <!-- Hidden by default; enabled via config.showAvailabilityBadge = true -->
+            <span class="availability-badge" id="availability-badge" hidden>
+              <span class="availability-badge__dot" aria-hidden="true"></span>
+              <span>Available for opportunities</span>
+            </span>
+
+            <p class="hero-greeting">
+              <span>Xin chào, mình là</span>
+              <span class="wave-hand" aria-hidden="true">👋</span>
+            </p>
+          </div>
+
+          <h1 class="hero-title" id="hero-name">
+            <span class="hero-title__first">Hạnh</span>
+            <span class="hero-title__last">Đinho</span>
+          </h1>
+
+          <p class="hero-role" data-bind="role">Full-stack Developer</p>
+          <p class="hero-subrole" data-bind="subRole">Backend-oriented Full-stack Developer</p>
+
+          <p class="hero-desc">
+            Building modern web applications with PHP, Laravel and cutting-edge technologies.
+          </p>
+
+          <!-- Tech Badges -->
+          <ul class="hero-tech-list" aria-label="Công nghệ chính">
+            <li class="tech-pill tech-pill--php">
+              <span class="tech-pill__dot" aria-hidden="true"></span>
+              <span>PHP</span>
+            </li>
+            <li class="tech-pill tech-pill--laravel">
+              <span class="tech-pill__dot" aria-hidden="true"></span>
+              <span>Laravel</span>
+            </li>
+            <li class="tech-pill tech-pill--mysql">
+              <span class="tech-pill__dot" aria-hidden="true"></span>
+              <span>MySQL</span>
+            </li>
+            <li class="tech-pill tech-pill--redis">
+              <span class="tech-pill__dot" aria-hidden="true"></span>
+              <span>Redis</span>
+            </li>
+            <li class="tech-pill tech-pill--docker">
+              <span class="tech-pill__dot" aria-hidden="true"></span>
+              <span>Docker</span>
+            </li>
+            <li class="tech-pill tech-pill--js">
+              <span class="tech-pill__dot" aria-hidden="true"></span>
+              <span>JavaScript</span>
+            </li>
+            <li class="tech-pill tech-pill--vue">
+              <span class="tech-pill__dot" aria-hidden="true"></span>
+              <span>Vue.js</span>
+            </li>
+          </ul>
+
+          <!-- Hero CTAs -->
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Khám phá dự án</span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-glass">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <span>Liên hệ với tôi</span>
+            </a>
+          </div>
+
+          <!-- Social Links (wired dynamically from config.js) -->
+          <div class="social-row" aria-label="Mạng xã hội và liên hệ">
+            <a class="social-btn" data-social="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" data-social="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="social-btn" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"/></svg>
+            </a>
+            <a class="social-btn" data-social="email" aria-label="Gửi Email">
+              <i data-lucide="mail" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Column -->
+        <div class="hero-visual">
+          <div class="hero-portrait-frame">
+            <div class="hero-portrait-glow" aria-hidden="true"></div>
+            <img
+              src="assets/images/avatar.webp"
+              alt="Ảnh minh họa chân dung lập trình viên cho portfolio của Hạnh Đinho"
+              width="640"
+              height="800"
+              fetchpriority="high"
+              decoding="async"
+              class="hero-portrait-img"
+            >
+            <div class="hero-code-badge" aria-hidden="true">
+              <i data-lucide="code-2"></i>
+            </div>
+          </div>
+
+          <div class="hero-slogan-mark" aria-hidden="true">
+            <span>Code.</span>
+            <span>Create.</span>
+            <span>Inspire.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">01. Về tôi</p>
+          <h2 class="section-title" id="about-title">Đôi nét về tôi</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- About Text -->
+          <div class="about-bio reveal">
+            <p>
+              Tôi là Hạnh Đinho, một Full-stack Developer yêu thích lập trình và phát triển các ứng dụng web.
+            </p>
+            <p>
+              Tôi tập trung vào PHP, Laravel và xây dựng các hệ thống backend có cấu trúc rõ ràng, dễ mở rộng và dễ bảo trì.
+            </p>
+            <p>
+              Trong quá trình học tập và làm việc, tôi đã tham gia phát triển nhiều sản phẩm thực tế, từ website, hệ thống quản lý, API đến các ứng dụng tích hợp công nghệ hiện đại.
+            </p>
+            <p>
+              Tôi luôn yêu thích việc học hỏi công nghệ mới, giải quyết các bài toán kỹ thuật và biến ý tưởng thành những sản phẩm có thể sử dụng thực tế.
+            </p>
+
+            <div class="about-actions">
+              <a href="#experience" class="btn btn-outline btn-pill">
+                <span>Tìm hiểu thêm</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+              <span class="about-location">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <span data-bind="location">[Thành phố, Việt Nam]</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- About Workspace Photo -->
+          <div class="about-media reveal" style="--delay: 120ms;">
+            <figure class="media-card">
+              <img
+                src="assets/images/about.webp"
+                alt="Góc làm việc lập trình hiện đại với màn hình hiển thị mã nguồn và ánh sáng xanh emerald"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              >
+              <figcaption class="media-card__caption">
+                <span class="caption-dot" aria-hidden="true"></span>
+                <span>Backend-focused workspace</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- About Highlights -->
+          <div class="about-facts reveal" style="--delay: 200ms;">
+            <article class="fact-item">
+              <div class="fact-item__icon" aria-hidden="true">
+                <i data-lucide="graduation-cap"></i>
+              </div>
+              <div class="fact-item__body">
+                <h3>Học vấn</h3>
+                <p>Đại học Công nghiệp Việt Hung</p>
+                <span>Chuyên ngành: Công nghệ thông tin</span>
+              </div>
+            </article>
+
+            <article class="fact-item">
+              <div class="fact-item__icon" aria-hidden="true">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="fact-item__body">
+                <h3>Chứng chỉ</h3>
+                <p>Web Full-stack</p>
+                <span>Unitop.vn</span>
+              </div>
+            </article>
+
+            <article class="fact-item">
+              <div class="fact-item__icon" aria-hidden="true">
+                <i data-lucide="briefcase"></i>
+              </div>
+              <div class="fact-item__body">
+                <h3>Vị trí hiện tại</h3>
+                <p>Fresher Full-stack Developer</p>
+                <span>Công ty TNHH Tầm Nhìn Cộng (EyePlus Media)</span>
+              </div>
+            </article>
+
+            <article class="fact-item">
+              <div class="fact-item__icon" aria-hidden="true">
+                <i data-lucide="rocket"></i>
+              </div>
+              <div class="fact-item__body">
+                <h3>Định hướng</h3>
+                <p>Backend-oriented Full-stack</p>
+                <span>Tối ưu kiến trúc, API ổn định &amp; ứng dụng công nghệ mới</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS / TECH STACK SECTION ===== -->
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <p class="section-eyebrow">02. Kỹ năng</p>
+            <h2 class="section-title" id="skills-title">Công nghệ tôi sử dụng</h2>
+            <p class="section-subtitle">Các công nghệ, công cụ và quy trình mình sử dụng trong quá trình phát triển sản phẩm web.</p>
+          </div>
+
+          <ul class="tier-legend" aria-label="Phân loại mức độ sử dụng">
+            <li class="tier-badge tier-badge--core"><span class="tier-dot"></span>Core Technologies</li>
+            <li class="tier-badge tier-badge--familiar"><span class="tier-dot"></span>Familiar Technologies</li>
+            <li class="tier-badge tier-badge--workflow"><span class="tier-dot"></span>Tools &amp; Workflow</li>
+          </ul>
+        </div>
+
+        <!-- 5 Category Cards (Desktop Grid / Mobile Accordion) -->
+        <div class="skills-grid" id="skills-accordion">
+          <!-- BACKEND -->
+          <article class="skill-card is-open reveal" data-skill-card>
+            <button type="button" class="skill-card__header" aria-expanded="true" aria-controls="skill-panel-backend">
+              <span class="skill-card__icon skill-card__icon--emerald" aria-hidden="true">
+                <i data-lucide="code-2"></i>
+              </span>
+              <span class="skill-card__heading">
+                <span class="skill-card__title">Backend</span>
+                <span class="skill-card__summary">PHP, Laravel, REST API, JWT…</span>
+              </span>
+              <i data-lucide="chevron-down" class="skill-card__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="skill-card__panel" id="skill-panel-backend">
+              <div class="skill-card__content">
+                <ul class="skill-chips">
+                  <li class="skill-chip" data-tier="core">PHP</li>
+                  <li class="skill-chip" data-tier="core">Laravel</li>
+                  <li class="skill-chip" data-tier="core">REST API</li>
+                  <li class="skill-chip" data-tier="familiar">JWT</li>
+                  <li class="skill-chip" data-tier="familiar">OAuth2</li>
+                  <li class="skill-chip" data-tier="familiar">Spatie Permission</li>
+                  <li class="skill-chip" data-tier="familiar">Queue</li>
+                  <li class="skill-chip" data-tier="familiar">Cache</li>
+                  <li class="skill-chip" data-tier="familiar">SSE</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- FRONTEND -->
+          <article class="skill-card reveal" style="--delay: 70ms;" data-skill-card>
+            <button type="button" class="skill-card__header" aria-expanded="false" aria-controls="skill-panel-frontend">
+              <span class="skill-card__icon skill-card__icon--blue" aria-hidden="true">
+                <i data-lucide="monitor"></i>
+              </span>
+              <span class="skill-card__heading">
+                <span class="skill-card__title">Frontend</span>
+                <span class="skill-card__summary">HTML5, CSS3, JS, Vue.js…</span>
+              </span>
+              <i data-lucide="chevron-down" class="skill-card__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="skill-card__panel" id="skill-panel-frontend">
+              <div class="skill-card__content">
+                <ul class="skill-chips">
+                  <li class="skill-chip" data-tier="core">HTML5</li>
+                  <li class="skill-chip" data-tier="core">CSS3</li>
+                  <li class="skill-chip" data-tier="core">JavaScript</li>
+                  <li class="skill-chip" data-tier="familiar">Tailwind CSS</li>
+                  <li class="skill-chip" data-tier="familiar">Vue.js</li>
+                  <li class="skill-chip" data-tier="familiar">React cơ bản</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- DATABASE -->
+          <article class="skill-card reveal" style="--delay: 140ms;" data-skill-card>
+            <button type="button" class="skill-card__header" aria-expanded="false" aria-controls="skill-panel-database">
+              <span class="skill-card__icon skill-card__icon--teal" aria-hidden="true">
+                <i data-lucide="database"></i>
+              </span>
+              <span class="skill-card__heading">
+                <span class="skill-card__title">Database</span>
+                <span class="skill-card__summary">MySQL, Redis</span>
+              </span>
+              <i data-lucide="chevron-down" class="skill-card__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="skill-card__panel" id="skill-panel-database">
+              <div class="skill-card__content">
+                <ul class="skill-chips">
+                  <li class="skill-chip" data-tier="core">MySQL</li>
+                  <li class="skill-chip" data-tier="familiar">Redis</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- DEVOPS & TOOLS -->
+          <article class="skill-card reveal" style="--delay: 210ms;" data-skill-card>
+            <button type="button" class="skill-card__header" aria-expanded="false" aria-controls="skill-panel-devops">
+              <span class="skill-card__icon skill-card__icon--sky" aria-hidden="true">
+                <i data-lucide="cloud-cog"></i>
+              </span>
+              <span class="skill-card__heading">
+                <span class="skill-card__title">DevOps &amp; Tools</span>
+                <span class="skill-card__summary">Docker, Linux, Git, CI/CD…</span>
+              </span>
+              <i data-lucide="chevron-down" class="skill-card__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="skill-card__panel" id="skill-panel-devops">
+              <div class="skill-card__content">
+                <ul class="skill-chips">
+                  <li class="skill-chip" data-tier="workflow">Docker</li>
+                  <li class="skill-chip" data-tier="workflow">Linux</li>
+                  <li class="skill-chip" data-tier="workflow">Git</li>
+                  <li class="skill-chip" data-tier="workflow">GitLab CI/CD</li>
+                  <li class="skill-chip" data-tier="workflow">Nginx</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- OTHER -->
+          <article class="skill-card reveal" style="--delay: 280ms;" data-skill-card>
+            <button type="button" class="skill-card__header" aria-expanded="false" aria-controls="skill-panel-other">
+              <span class="skill-card__icon skill-card__icon--lime" aria-hidden="true">
+                <i data-lucide="blocks"></i>
+              </span>
+              <span class="skill-card__heading">
+                <span class="skill-card__title">Other</span>
+                <span class="skill-card__summary">Payment, OAuth, API &amp; AI…</span>
+              </span>
+              <i data-lucide="chevron-down" class="skill-card__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="skill-card__panel" id="skill-panel-other">
+              <div class="skill-card__content">
+                <ul class="skill-chips">
+                  <li class="skill-chip" data-tier="familiar">Payment Integration</li>
+                  <li class="skill-chip" data-tier="familiar">Google OAuth</li>
+                  <li class="skill-chip" data-tier="familiar">API Integration</li>
+                  <li class="skill-chip" data-tier="workflow">AI Integration</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <p class="section-eyebrow">03. Dự án</p>
+            <h2 class="section-title" id="projects-title">Một số dự án tiêu biểu</h2>
+            <p class="section-subtitle">Dữ liệu khởi tạo giới thiệu các sản phẩm web thực tế mình tham gia học tập và phát triển. Vui lòng cập nhật đường dẫn &amp; vai trò chi tiết trong <code>assets/js/projects.js</code>.</p>
+          </div>
+
+          <div class="project-filters" role="group" aria-label="Lọc dự án theo nhóm" id="project-filters">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="web-development" aria-pressed="false">Web Development</button>
+            <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend</button>
+            <button type="button" class="filter-btn" data-filter="saas" aria-pressed="false">SaaS</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid / Mobile Carousel Wrapper -->
+        <div class="projects-viewport">
+          <div class="projects-grid" id="projects-grid" aria-live="polite">
+            <!-- Rendered dynamically from assets/js/projects.js -->
+          </div>
+        </div>
+
+        <div class="carousel-controls" aria-label="Điều khiển danh sách dự án trên di động">
+          <button type="button" class="carousel-btn carousel-btn--prev" id="projects-prev" aria-label="Dự án trước">
+            <i data-lucide="chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="carousel-dots" id="projects-dots" aria-label="Chỉ số dự án trên di động"></div>
+          <button type="button" class="carousel-btn carousel-btn--next" id="projects-next" aria-label="Dự án tiếp theo">
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE & SERVICES SECTION ===== -->
+    <section class="section exp-services-section" aria-label="Kinh nghiệm và dịch vụ">
+      <div class="container exp-services-grid">
+        <!-- Experience Column -->
+        <div class="experience-block" id="experience">
+          <div class="section-header reveal">
+            <p class="section-eyebrow">04. Kinh nghiệm</p>
+            <h2 class="section-title">Hành trình phát triển</h2>
+            <p class="section-subtitle">Những cột mốc học tập và làm việc thực tế trong hành trình xây dựng phần mềm.</p>
+          </div>
+
+          <ol class="timeline reveal" style="--delay: 100ms;">
+            <li class="timeline-item timeline-item--current">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-period" data-bind="currentJobPeriod">[Tháng/Năm bắt đầu] – Hiện tại</span>
+                  <span class="timeline-tag">Hiện tại</span>
+                </div>
+                <h3 class="timeline-role">Fresher Full-stack Developer</h3>
+                <p class="timeline-org">Công ty TNHH Tầm Nhìn Cộng (EyePlus Media)</p>
+                <ul class="timeline-list">
+                  <li>Tham gia phát triển và bảo trì sản phẩm web.</li>
+                  <li>Xây dựng và tích hợp REST API.</li>
+                  <li>Làm việc với PHP, Laravel và MySQL.</li>
+                  <li>Xử lý nghiệp vụ backend.</li>
+                  <li>Sử dụng Git và Docker.</li>
+                  <li>Phối hợp với Lead Developer và Tester.</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-period">Chứng chỉ chuyên môn</span>
+                </div>
+                <h3 class="timeline-role">Chứng chỉ Web Full-stack</h3>
+                <p class="timeline-org">Unitop.vn</p>
+                <p class="timeline-note">Hoàn thành lộ trình thực hành xây dựng ứng dụng web Full-stack.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-period">Học vấn</span>
+                </div>
+                <h3 class="timeline-role">Chuyên ngành Công nghệ thông tin</h3>
+                <p class="timeline-org">Đại học Công nghiệp Việt Hung</p>
+                <p class="timeline-note">Nền tảng khoa học máy tính, cơ sở dữ liệu và phát triển phần mềm.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Services Column -->
+        <div class="services-block" id="services">
+          <div class="section-header reveal">
+            <p class="section-eyebrow">05. Dịch vụ</p>
+            <h2 class="section-title">Dịch vụ của tôi</h2>
+            <p class="section-subtitle">Các lĩnh vực mình có thể đồng hành và hỗ trợ xây dựng giải pháp công nghệ.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card reveal" style="--delay: 50ms;">
+              <div class="service-card__icon" aria-hidden="true">
+                <i data-lucide="globe"></i>
+              </div>
+              <h3>Web Development</h3>
+              <p>Phát triển website và ứng dụng web hiện đại, tối ưu trải nghiệm người dùng trên đa thiết bị.</p>
+            </article>
+
+            <article class="service-card reveal" style="--delay: 100ms;">
+              <div class="service-card__icon" aria-hidden="true">
+                <i data-lucide="server"></i>
+              </div>
+              <h3>Backend Development</h3>
+              <p>Xây dựng hệ thống backend PHP/Laravel có cấu trúc rõ ràng, dễ bảo trì và mở rộng.</p>
+            </article>
+
+            <article class="service-card reveal" style="--delay: 150ms;">
+              <div class="service-card__icon" aria-hidden="true">
+                <i data-lucide="link-2"></i>
+              </div>
+              <h3>API Integration</h3>
+              <p>Thiết kế REST API và tích hợp các dịch vụ bên thứ ba như thanh toán, OAuth, thông báo.</p>
+            </article>
+
+            <article class="service-card reveal" style="--delay: 200ms;">
+              <div class="service-card__icon" aria-hidden="true">
+                <i data-lucide="settings-2"></i>
+              </div>
+              <h3>System Development</h3>
+              <p>Tham gia phát triển hệ thống quản lý, CMS nội dung và quy trình nghiệp vụ thực tế.</p>
+            </article>
+
+            <article class="service-card reveal" style="--delay: 250ms;">
+              <div class="service-card__icon" aria-hidden="true">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <h3>Automation &amp; AI</h3>
+              <p>Nghiên cứu và tích hợp công cụ AI, tự động hóa tác vụ nhằm nâng cao hiệu suất vận hành.</p>
+            </article>
+
+            <figure class="service-visual reveal" style="--delay: 300ms;">
+              <img
+                src="assets/images/services.webp"
+                alt="Minh họa công nghệ phát triển backend, API và tự động hóa AI"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              >
+              <figcaption>
+                <span>Clean code &amp; reliable systems</span>
+                <a href="#contact" class="service-visual__link">Trao đổi dự án <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-intro">
+            <p class="section-eyebrow">06. Liên hệ</p>
+            <h2 class="section-title" id="contact-title">Hãy cùng hợp tác!</h2>
+            <p class="section-subtitle">
+              Nếu bạn có một ý tưởng, một dự án thú vị hoặc muốn hợp tác, đừng ngần ngại liên hệ với tôi.
+            </p>
+
+            <!-- Contact Cards -->
+            <div class="contact-cards">
+              <div class="contact-card contact-card--email">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <i data-lucide="mail"></i>
+                </div>
+                <div class="contact-card__body">
+                  <span class="contact-card__label">Email</span>
+                  <a href="mailto:your-email@example.com" class="contact-card__value" data-bind-email id="contact-email-link">your-email@example.com</a>
+                </div>
+                <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Sao chép địa chỉ email" title="Sao chép email">
+                  <i data-lucide="copy" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <a class="contact-card" data-social="github" target="_blank" rel="noopener noreferrer">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                </div>
+                <div class="contact-card__body">
+                  <span class="contact-card__label">GitHub</span>
+                  <span class="contact-card__value" data-social-label="github">github.com/hanhdinho5</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="contact-card__arrow" aria-hidden="true"></i>
+              </a>
+
+              <a class="contact-card" data-social="facebook" target="_blank" rel="noopener noreferrer">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"/></svg>
+                </div>
+                <div class="contact-card__body">
+                  <span class="contact-card__label">Facebook</span>
+                  <span class="contact-card__value" data-social-label="facebook">Chưa cấu hình</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="contact-card__arrow" aria-hidden="true"></i>
+              </a>
+
+              <a class="contact-card" data-social="linkedin" target="_blank" rel="noopener noreferrer">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                </div>
+                <div class="contact-card__body">
+                  <span class="contact-card__label">LinkedIn</span>
+                  <span class="contact-card__value" data-social-label="linkedin">Chưa cấu hình</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="contact-card__arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form (mailto) -->
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Họ và tên <span aria-hidden="true">*</span></label>
+                <input type="text" id="contact-name" name="name" placeholder="Nguyễn Văn A" autocomplete="name" required>
+                <span class="form-error" id="error-name" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="contact-email" name="email" placeholder="ban@example.com" autocomplete="email" required>
+                <span class="form-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Chủ đề <span aria-hidden="true">*</span></label>
+              <input type="text" id="contact-subject" name="subject" placeholder="Trao đổi về dự án / cơ hội hợp tác" required>
+              <span class="form-error" id="error-subject" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Nội dung tin nhắn <span aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Mô tả ngắn gọn về yêu cầu hoặc lời nhắn của bạn..." required></textarea>
+              <span class="form-error" id="error-message" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="contact-submit">
+              <span>Soạn email gửi tin nhắn</span>
+              <i data-lucide="send" aria-hidden="true"></i>
+            </button>
+
+            <p class="form-note" id="contact-form-note">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <span>Biểu mẫu sử dụng <code>mailto:</code> để mở ứng dụng email mặc định của bạn và không lưu dữ liệu trên máy chủ.</span>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="Quay về đầu trang">
+          <span class="brand-logo" aria-hidden="true">
+            <span class="brand-logo__h">H</span><span class="brand-logo__d">D</span>
+          </span>
+          <span class="brand-name" data-bind="brandName">Hạnh Đinho</span>
+        </a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <span class="footer-slogan" data-bind="slogan">Code. Create. Inspire.</span>
+      </div>
+
+      <p class="footer-copy">
+        &copy; <span id="current-year">2026</span> <span data-bind="brandName">Hạnh Đinho</span>. All rights reserved.
+      </p>
+
+      <div class="footer-right">
+        <div class="footer-socials" aria-label="Liên kết mạng xã hội">
+          <a class="footer-social-link" data-social="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="footer-social-link" data-social="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a class="footer-social-link" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"/></svg>
+          </a>
+          <a class="footer-social-link" data-social="email" aria-label="Email">
+            <i data-lucide="mail" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <button type="button" class="back-to-top" id="back-to-top" aria-label="Quay lên đầu trang">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== PROJECT DETAIL MODAL ========== -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="document">
+      <button type="button" class="modal__close icon-btn" data-modal-close aria-label="Đóng chi tiết dự án">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+
+      <div class="modal__media">
+        <img alt="" id="modal-image" width="800" height="450">
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__meta">
+          <span class="modal__category" id="modal-category"></span>
+          <span class="modal__role" id="modal-role"></span>
+        </div>
+
+        <h3 class="modal__title" id="modal-title"></h3>
+        <p class="modal__desc" id="modal-desc"></p>
+
+        <div class="modal__section">
+          <h4>Điểm kỹ thuật nổi bật</h4>
+          <ul class="modal__highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal__section">
+          <h4>Công nghệ sử dụng</h4>
+          <ul class="modal__tech" id="modal-tech"></ul>
+        </div>
+
+        <p class="modal__disclaimer" id="modal-disclaimer"></p>
+
+        <div class="modal__actions" id="modal-actions">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/projects.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
+
