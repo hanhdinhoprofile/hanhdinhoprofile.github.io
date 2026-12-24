@@ -1,7 +1,7 @@
 /**
  * ============================================================
  * PROJECTS DATA — HANH DINH PORTFOLIO
- * Quản lý tập trung toàn bộ dữ liệu dự án tại đây.
+ * Quản lý tập trung toàn bộ dữ liệu dự án (song ngữ VI / EN).
  * Thêm phần tử mới vào mảng window.PORTFOLIO_PROJECTS để hiển
  * thị tự động mà không cần chỉnh sửa cấu trúc HTML.
  *
@@ -17,21 +17,37 @@ window.PORTFOLIO_PROJECTS = [
     image: 'assets/images/projects/etruyen.webp',
     imageAlt: 'Minh họa giao diện nền tảng đọc truyện trực tuyến Etruyen',
     categories: ['web-development', 'backend'],
-    categoryLabel: 'Web Development • Backend',
+    categoryLabel: 'Phát triển Web • Backend',
     technologies: ['Laravel', 'PHP', 'MySQL', 'Redis', 'Docker'],
     role: 'Vai trò: [Cập nhật vai trò cụ thể của bạn]',
     details: {
       overview:
-        'Dữ liệu khởi tạo mô tả nền tảng đọc truyện trực tuyến tích hợp quản trị nội dung, phân quyền người dùng và luồng đọc truyện miễn phí / trả phí.',
+        'Nền tảng đọc truyện online có quản lý nội dung, phân quyền thành viên và đọc truyện miễn phí hoặc trả phí.',
       highlights: [
-        'Authentication',
-        'JWT',
-        'REST API',
-        'Queue',
-        'Redis',
-        'SSE'
+        'Đăng nhập & phân quyền người dùng',
+        'Đọc truyện miễn phí & trả phí',
+        'Hệ thống quản lý nội dung & chương truyện',
+        'Tối ưu tốc độ & thông báo thời gian thực'
       ],
       note: 'Đây là nội dung khởi tạo. Hãy cập nhật mô tả đóng góp cá nhân, thời gian thực hiện và đường dẫn demo/repository trước khi công bố.'
+    },
+    en: {
+      description:
+        'Online reading platform with content management plus free and paid reading flows.',
+      imageAlt: 'Illustration of the Etruyen online reading platform',
+      categoryLabel: 'Web Development • Backend',
+      role: 'Role: [Update your specific role]',
+      details: {
+        overview:
+          'Online reading platform supporting content management, member permissions, and both free and paid chapters.',
+        highlights: [
+          'Auth & user permissions',
+          'Free & paid reading flows',
+          'Content & chapter management',
+          'Fast caching & realtime alerts'
+        ],
+        note: 'Starter data. Please update your personal contribution, timeline, and live/repo URLs before publishing.'
+      }
     },
     demoUrl: '',
     githubUrl: ''
@@ -44,19 +60,37 @@ window.PORTFOLIO_PROJECTS = [
     image: 'assets/images/projects/feedyrecipes.webp',
     imageAlt: 'Minh họa nền tảng chia sẻ công thức nấu ăn FeedyRecipes',
     categories: ['web-development'],
-    categoryLabel: 'Web Development',
+    categoryLabel: 'Phát triển Web',
     technologies: ['Laravel', 'Tailwind CSS', 'MySQL', 'Docker'],
     role: 'Vai trò: [Cập nhật vai trò cụ thể của bạn]',
     details: {
       overview:
-        'Dữ liệu khởi tạo mô tả website chia sẻ công thức ẩm thực đi kèm hệ thống CMS quản trị nội dung và môi trường phát triển bằng Docker.',
+        'Website chia sẻ công thức nấu ăn đi kèm trang quản trị bài viết và môi trường chạy Docker.',
       highlights: [
-        'Content Management',
-        'Admin CMS',
-        'Frontend Integration',
-        'Docker Environment'
+        'Quản lý nội dung & công thức',
+        'Trang quản trị CMS dễ dùng',
+        'Giao diện thân thiện đa thiết bị',
+        'Môi trường triển khai ổn định'
       ],
       note: 'Đây là nội dung khởi tạo. Hãy xác nhận quyền sở hữu hoặc vai trò tham gia trước khi đưa vào hồ sơ chính thức.'
+    },
+    en: {
+      description:
+        'Recipe-sharing content platform powered by an easy-to-use admin CMS.',
+      imageAlt: 'Illustration of the FeedyRecipes cooking platform',
+      categoryLabel: 'Web Development',
+      role: 'Role: [Update your specific role]',
+      details: {
+        overview:
+          'Recipe-sharing website paired with an article/recipe admin CMS and a Docker-based runtime environment.',
+        highlights: [
+          'Recipe & content management',
+          'User-friendly admin CMS',
+          'Responsive multi-device UI',
+          'Reliable deployment setup'
+        ],
+        note: 'Starter data. Please confirm project ownership or your exact role before publishing.'
+      }
     },
     demoUrl: '',
     githubUrl: ''
@@ -69,19 +103,37 @@ window.PORTFOLIO_PROJECTS = [
     image: 'assets/images/projects/store-manager.webp',
     imageAlt: 'Minh họa dashboard phần mềm quản lý cửa hàng SaaS Store Manager',
     categories: ['saas', 'web-development'],
-    categoryLabel: 'SaaS • Web Development',
+    categoryLabel: 'SaaS • Phát triển Web',
     technologies: ['Laravel', 'MySQL', 'JavaScript'],
     role: 'Vai trò: [Cập nhật vai trò cụ thể của bạn]',
     details: {
       overview:
-        'Dữ liệu khởi tạo mô tả ứng dụng web hỗ trợ quản lý cửa hàng theo hướng mô hình SaaS với giao diện bảng điều khiển trực quan.',
+        'Phần mềm quản lý cửa hàng theo hướng SaaS với bảng điều khiển theo dõi gọn gàng.',
       highlights: [
-        'Quản lý dữ liệu cửa hàng',
-        'Kiến trúc backend Laravel',
-        'Cơ sở dữ liệu MySQL',
-        'Tương tác giao diện JavaScript'
+        'Quản lý dữ liệu cửa hàng tập trung',
+        'Giao diện bảng điều khiển trực quan',
+        'Tự động tổng hợp thông tin vận hành',
+        'Dễ mở rộng theo nhu cầu sử dụng'
       ],
       note: 'Đây là nội dung khởi tạo. Hãy bổ sung các module cụ thể bạn đã thực hiện cùng link demo nếu có.'
+    },
+    en: {
+      description:
+        'Retail store management web app designed around a SaaS model.',
+      imageAlt: 'Illustration of the Store Manager SaaS dashboard',
+      categoryLabel: 'SaaS • Web Development',
+      role: 'Role: [Update your specific role]',
+      details: {
+        overview:
+          'SaaS-oriented store management web application with a clean operational dashboard.',
+        highlights: [
+          'Centralized store data',
+          'Clean dashboard interface',
+          'Operational summaries',
+          'Built to scale with needs'
+        ],
+        note: 'Starter data. Please add the exact modules you worked on and a live demo link if available.'
+      }
     },
     demoUrl: '',
     githubUrl: ''
@@ -94,22 +146,39 @@ window.PORTFOLIO_PROJECTS = [
     image: 'assets/images/projects/tours-travel.webp',
     imageAlt: 'Phong cảnh núi non và ruộng bậc thang Việt Nam minh họa dự án Tours Travel',
     categories: ['web-development', 'backend'],
-    categoryLabel: 'Web Development • API',
+    categoryLabel: 'Phát triển Web • API',
     technologies: ['Laravel', 'Vue.js', 'REST API'],
     role: 'Vai trò: [Cập nhật vai trò cụ thể của bạn]',
     details: {
       overview:
-        'Dữ liệu khởi tạo mô tả website giới thiệu điểm đến và dịch vụ du lịch, kết hợp backend Laravel cung cấp REST API và giao diện Vue.js.',
+        'Website giới thiệu điểm đến và tour du lịch, kết hợp Laravel API và giao diện Vue.js.',
       highlights: [
-        'Thiết kế REST API với Laravel',
-        'Tích hợp frontend Vue.js',
-        'Tối ưu trải nghiệm khám phá điểm đến',
-        'Hiển thị tương thích đa thiết bị'
+        'Giới thiệu điểm đến & dịch vụ du lịch',
+        'Giao diện khám phá mượt mà',
+        'Kết nối dữ liệu linh hoạt',
+        'Hiển thị đẹp trên máy tính & điện thoại'
       ],
       note: 'Đây là nội dung khởi tạo. Hãy cập nhật vai trò, phạm vi dự án và liên kết thực tế của bạn.'
+    },
+    en: {
+      description:
+        'Travel destination and tour showcase website focused on smooth discovery.',
+      imageAlt: 'Vietnam mountain terraced fields illustrating Tours Travel',
+      categoryLabel: 'Web Development • API',
+      role: 'Role: [Update your specific role]',
+      details: {
+        overview:
+          'Destination and tour showcase combining a Laravel REST API backend with a Vue.js frontend.',
+        highlights: [
+          'Destinations & tour listings',
+          'Smooth browsing experience',
+          'Flexible API data layer',
+          'Great on desktop & mobile'
+        ],
+        note: 'Starter data. Please update your role, scope, and real URLs.'
+      }
     },
     demoUrl: '',
     githubUrl: ''
   }
 ];
-

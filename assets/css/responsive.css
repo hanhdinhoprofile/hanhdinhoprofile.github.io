@@ -76,7 +76,8 @@
   }
 
   .hero-portrait-frame {
-    width: min(82vw, 350px);
+    width: min(86vw, 390px);
+    aspect-ratio: 1 / 1;
   }
 
   .hero-slogan-mark {
@@ -134,7 +135,7 @@
     --section-py: 3.6rem;
   }
 
-  .header-cv-btn {
+  .header-actions .lang-switch {
     display: none;
   }
 
@@ -153,8 +154,8 @@
   }
 
   .hero-portrait-frame {
-    width: min(74vw, 290px);
-    aspect-ratio: 4 / 4.4;
+    width: min(82vw, 320px);
+    aspect-ratio: 1 / 1;
   }
 
   .hero-code-badge {

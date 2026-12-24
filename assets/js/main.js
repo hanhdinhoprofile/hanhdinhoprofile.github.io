@@ -2,6 +2,7 @@
  * ============================================================
  * HANH DINH PORTFOLIO — INTERACTIONS & UI CONTROLLER
  * Vanilla ES6+, zero dependencies (uses Lucide icons CDN).
+ * Hỗ trợ song ngữ VI (mặc định) / EN và Dark / Light mode.
  * ============================================================
  */
 (function () {
@@ -9,13 +10,53 @@
 
   const CONFIG = window.PORTFOLIO_CONFIG || {};
   const PROJECTS = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+  const I18N = window.PORTFOLIO_I18N || {};
 
   const THEME_STORAGE_KEY = 'hd-theme';
+  const LANG_STORAGE_KEY = 'hd-lang';
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  let currentLang = getSavedLang();
+  let currentProjectFilter = 'all';
+  let openModalProjectId = null;
 
   // Utility helpers
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  function getSavedLang() {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      return saved === 'en' ? 'en' : 'vi';
+    } catch (e) {
+      return 'vi';
+    }
+  }
+
+  function dict(lang = currentLang) {
+    return I18N[lang] || I18N.vi || {};
+  }
+
+  function lookup(path, lang = currentLang) {
+    return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), dict(lang));
+  }
+
+  function getLocalizedProject(project) {
+    if (currentLang === 'en' && project.en) {
+      return {
+        ...project,
+        description: project.en.description || project.description,
+        imageAlt: project.en.imageAlt || project.imageAlt,
+        categoryLabel: project.en.categoryLabel || project.categoryLabel,
+        role: project.en.role || project.role,
+        details: {
+          ...(project.details || {}),
+          ...(project.en.details || {})
+        }
+      };
+    }
+    return project;
+  }
 
   function refreshIcons() {
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -55,7 +96,6 @@
 
   /* ========== BIND CONFIG DATA ========== */
   function applyConfigBindings() {
-    // Simple text binds
     $$('[data-bind]').forEach((el) => {
       const key = el.getAttribute('data-bind');
       if (CONFIG[key]) {
@@ -63,24 +103,15 @@
       }
     });
 
-    // Optional availability badge (only when explicitly enabled in config.js)
     const badge = $('#availability-badge');
     if (badge) {
       badge.hidden = !CONFIG.showAvailabilityBadge;
     }
 
-    // CV links
-    if (CONFIG.cvPath) {
-      $$('[data-bind-cv]').forEach((link) => {
-        link.setAttribute('href', CONFIG.cvPath);
-      });
-    }
-
-    // Email links & labels
     const email = CONFIG.email || '';
     const emailLink = $('#contact-email-link');
     if (emailLink) {
-      emailLink.textContent = email || 'Chưa cấu hình';
+      emailLink.textContent = email || lookup('contact.notConfigured') || 'Chưa cấu hình';
       if (email) {
         emailLink.setAttribute('href', `mailto:${email}`);
       } else {
@@ -88,7 +119,6 @@
       }
     }
 
-    // Social links (no dead href="#" allowed!)
     const socials = CONFIG.socials || {};
     $$('[data-social]').forEach((el) => {
       const key = el.getAttribute('data-social');
@@ -99,10 +129,13 @@
         } else {
           el.removeAttribute('href');
           el.setAttribute('data-unconfigured', 'true');
-          el.addEventListener('click', (e) => {
-            e.preventDefault();
-            showToast('Email chưa được cấu hình. Hãy cập nhật trong assets/js/config.js.');
-          });
+          if (!el.dataset.boundUnconfigured) {
+            el.dataset.boundUnconfigured = 'true';
+            el.addEventListener('click', (e) => {
+              e.preventDefault();
+              showToast(lookup('toasts.emailUnconfigured'));
+            });
+          }
         }
         return;
       }
@@ -118,33 +151,174 @@
         el.setAttribute('role', 'button');
         el.setAttribute('tabindex', '0');
         el.setAttribute('data-unconfigured', 'true');
-        if (labelEl) labelEl.textContent = 'Chưa cấu hình (config.js)';
-        const notify = (e) => {
-          e.preventDefault();
-          const niceName = key.charAt(0).toUpperCase() + key.slice(1);
-          showToast(`${niceName} chưa được cấu hình. Hãy điền đường dẫn trong assets/js/config.js.`);
-        };
-        el.addEventListener('click', notify);
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') notify(e);
-        });
+        if (labelEl) labelEl.textContent = lookup('contact.notConfiguredHint') || 'Chưa cấu hình (config.js)';
+        if (!el.dataset.boundUnconfigured) {
+          el.dataset.boundUnconfigured = 'true';
+          const notify = (e) => {
+            e.preventDefault();
+            const niceName = key.charAt(0).toUpperCase() + key.slice(1);
+            const fn = lookup('toasts.socialUnconfigured');
+            showToast(typeof fn === 'function' ? fn(niceName) : `${niceName} not configured.`);
+          };
+          el.addEventListener('click', notify);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') notify(e);
+          });
+        }
       }
     });
 
-    // Dynamic copyright year
     const yearEl = $('#current-year');
     if (yearEl) {
       yearEl.textContent = String(new Date().getFullYear());
     }
 
-    // Contact form placeholder notice
+    updateFormNote();
+  }
+
+  function updateFormNote() {
     const formNote = $('#contact-form-note');
-    if (formNote && CONFIG.isEmailPlaceholder) {
-      formNote.innerHTML = `<i data-lucide="info" aria-hidden="true"></i><span>Biểu mẫu dùng <code>mailto:</code> để mở ứng dụng email mặc định. Email hiện là dữ liệu mẫu (<code>${escapeHtml(email)}</code>) — hãy thay bằng email thật trong <code>assets/js/config.js</code>.</span>`;
+    if (!formNote) return;
+    const email = CONFIG.email || '';
+    const htmlFn = lookup('contact.formNotePlaceholderHtml');
+    const htmlText = CONFIG.isEmailPlaceholder && typeof htmlFn === 'function'
+      ? htmlFn(escapeHtml(email))
+      : lookup('contact.formNoteHtml') || '';
+    formNote.innerHTML = `<i data-lucide="info" aria-hidden="true"></i><span>${htmlText}</span>`;
+  }
+
+  /* ========== LANGUAGE SWITCHER (VI / EN) ========== */
+  let rerenderProjectsFn = null;
+  let updateModalContentFn = null;
+
+  function applyLanguage(lang, persist = true) {
+    currentLang = lang === 'en' ? 'en' : 'vi';
+    document.documentElement.setAttribute('lang', currentLang);
+
+    if (persist) {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      } catch (e) {}
     }
+
+    // Update <title> & meta description
+    const metaTitle = lookup('meta.title');
+    if (metaTitle) document.title = metaTitle;
+    const metaDesc = $('meta[name="description"]');
+    if (metaDesc) {
+      const desc = lookup('meta.description');
+      if (desc) metaDesc.setAttribute('content', desc);
+    }
+
+    // Text content bindings
+    $$('[data-i18n]').forEach((el) => {
+      const val = lookup(el.getAttribute('data-i18n'));
+      if (typeof val === 'string') {
+        el.textContent = val;
+      }
+    });
+
+    // Placeholder bindings
+    $$('[data-i18n-placeholder]').forEach((el) => {
+      const val = lookup(el.getAttribute('data-i18n-placeholder'));
+      if (typeof val === 'string') {
+        el.setAttribute('placeholder', val);
+      }
+    });
+
+    // Aria-label bindings
+    $$('[data-i18n-aria]').forEach((el) => {
+      const val = lookup(el.getAttribute('data-i18n-aria'));
+      if (typeof val === 'string') {
+        el.setAttribute('aria-label', val);
+      }
+    });
+
+    // Alt text bindings
+    $$('[data-i18n-alt]').forEach((el) => {
+      const val = lookup(el.getAttribute('data-i18n-alt'));
+      if (typeof val === 'string') {
+        el.setAttribute('alt', val);
+      }
+    });
+
+    // Keep job period placeholder synced cleanly in VI/EN
+    const periodEl = $('[data-bind="currentJobPeriod"]');
+    if (periodEl) {
+      const cfgPeriod = CONFIG.currentJobPeriod || '';
+      if (currentLang === 'en' && cfgPeriod.includes('Hiện tại')) {
+        periodEl.textContent = cfgPeriod
+          .replace('[Tháng/Năm bắt đầu]', '[Start Month/Year]')
+          .replace('Hiện tại', 'Present');
+      } else {
+        periodEl.textContent = cfgPeriod || lookup('exp.jobPeriodFallback');
+      }
+    }
+
+    // Update unconfigured social labels
+    const socials = CONFIG.socials || {};
+    $$('[data-social-label]').forEach((labelEl) => {
+      const key = labelEl.getAttribute('data-social-label');
+      if (!socials[key]) {
+        labelEl.textContent = lookup('contact.notConfiguredHint');
+      }
+    });
+
+    // Update active state on VI / EN switcher controls (header & mobile drawer)
+    $$('[data-lang-option]').forEach((btn) => {
+      const active = btn.getAttribute('data-lang-option') === currentLang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    // Sync theme toggle aria-label in active language
+    updateThemeAria();
+
+    // Update mailto note
+    updateFormNote();
+
+    // Refresh any currently visible validation messages
+    $$('#contact-form .is-invalid').forEach((input) => {
+      const id = input.id.replace('contact-', '');
+      const errEl = $(`#error-${id}`);
+      const msg = lookup(`validation.${id}`);
+      if (errEl && msg) errEl.textContent = msg;
+    });
+
+    // Re-render project cards and modal (if open)
+    if (typeof rerenderProjectsFn === 'function') {
+      rerenderProjectsFn(currentProjectFilter);
+    }
+    if (openModalProjectId && typeof updateModalContentFn === 'function') {
+      updateModalContentFn(openModalProjectId);
+    }
+
+    refreshIcons();
+  }
+
+  function initLanguage() {
+    $$('[data-lang-option]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.getAttribute('data-lang-option');
+        if (nextLang && nextLang !== currentLang) {
+          applyLanguage(nextLang, true);
+        }
+      });
+    });
   }
 
   /* ========== THEME SWITCHER ========== */
+  function updateThemeAria() {
+    const toggleBtn = $('#theme-toggle');
+    if (!toggleBtn) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const label = lookup(isLight ? 'aria.themeToDark' : 'aria.themeToLight');
+    if (label) {
+      toggleBtn.setAttribute('aria-label', label);
+      toggleBtn.setAttribute('title', label);
+    }
+  }
+
   function initTheme() {
     const toggleBtn = $('#theme-toggle');
     const metaTheme = $('#meta-theme-color');
@@ -154,12 +328,7 @@
       if (metaTheme) {
         metaTheme.setAttribute('content', theme === 'light' ? '#F4F7FA' : '#070B10');
       }
-      if (toggleBtn) {
-        toggleBtn.setAttribute(
-          'aria-label',
-          theme === 'light' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'
-        );
-      }
+      updateThemeAria();
       try {
         localStorage.setItem(THEME_STORAGE_KEY, theme);
       } catch (e) {}
@@ -172,7 +341,6 @@
       });
     }
 
-    // Keep meta label synced on init
     const initial = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     setTheme(initial);
   }
@@ -184,7 +352,6 @@
     const navLinks = $$('.nav-link, .mobile-nav-link');
     const sections = $$('main section[id], #experience, #services');
 
-    // Sticky & progress bar
     function onScroll() {
       const scrollY = window.scrollY;
       if (header) {
@@ -200,7 +367,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Active section observer
     if ('IntersectionObserver' in window) {
       const sectionObserver = new IntersectionObserver(
         (entries) => {
@@ -219,7 +385,6 @@
       });
     }
 
-    // Mobile drawer
     const menuToggle = $('#menu-toggle');
     const drawer = $('#mobile-drawer');
     const drawerBackdrop = $('#mobile-drawer-backdrop');
@@ -235,8 +400,7 @@
 
     if (menuToggle) {
       menuToggle.addEventListener('click', () => {
-        const isOpen = drawer.classList.contains('is-open');
-        setDrawer(!isOpen);
+        setDrawer(!drawer.classList.contains('is-open'));
       });
     }
     if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => setDrawer(false));
@@ -252,7 +416,6 @@
       }
     });
 
-    // Back to top button
     const backToTop = $('#back-to-top');
     if (backToTop) {
       backToTop.addEventListener('click', () => {
@@ -295,11 +458,7 @@
       cards.forEach((card) => {
         const btn = $('.skill-card__header', card);
         if (!btn) return;
-        if (mobileQuery.matches) {
-          btn.setAttribute('aria-expanded', String(card.classList.contains('is-open')));
-        } else {
-          btn.setAttribute('aria-expanded', 'true');
-        }
+        btn.setAttribute('aria-expanded', mobileQuery.matches ? String(card.classList.contains('is-open')) : 'true');
       });
     }
 
@@ -338,38 +497,41 @@
 
     if (!grid) return;
 
-    let currentFilter = 'all';
     let lastTriggerEl = null;
 
     function renderProjects(filter) {
-      currentFilter = filter;
+      currentProjectFilter = filter;
       const filtered = filter === 'all'
         ? PROJECTS
         : PROJECTS.filter((p) => Array.isArray(p.categories) && p.categories.includes(filter));
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="projects-empty">Chưa có dự án nào trong nhóm này. Hãy bổ sung vào <code>assets/js/projects.js</code>.</div>`;
+        grid.innerHTML = `<div class="projects-empty">${escapeHtml(lookup('projects.empty'))}</div>`;
         updateCarouselDots(0);
         return;
       }
 
+      const detailLabel = lookup('projects.detailBtn');
+      const demoLabel = lookup('projects.demoBtn');
+
       grid.innerHTML = filtered
-        .map((project, idx) => {
+        .map((rawProject, idx) => {
+          const project = getLocalizedProject(rawProject);
           const tags = (project.technologies || [])
             .map((t) => `<li class="project-tech-tag">${escapeHtml(t)}</li>`)
             .join('');
 
           const demoBtn = project.demoUrl
-            ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--subtle" aria-label="Live Demo ${escapeHtml(project.title)}"><i data-lucide="external-link" aria-hidden="true"></i><span>Demo</span></a>`
+            ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--subtle" aria-label="${escapeHtml(demoLabel)} ${escapeHtml(project.title)}"><i data-lucide="external-link" aria-hidden="true"></i><span>${escapeHtml(demoLabel)}</span></a>`
             : '';
 
           const githubBtn = project.githubUrl
-            ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--subtle" aria-label="Mã nguồn GitHub ${escapeHtml(project.title)}"><i data-lucide="github" aria-hidden="true"></i></a>`
+            ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="project-action-btn project-action-btn--subtle" aria-label="GitHub ${escapeHtml(project.title)}"><i data-lucide="github" aria-hidden="true"></i></a>`
             : '';
 
           return `
             <article class="project-card is-entering" style="animation-delay: ${idx * 65}ms" data-project-id="${escapeHtml(project.id)}">
-              <button type="button" class="project-card__media" data-open-modal="${escapeHtml(project.id)}" aria-label="Xem chi tiết dự án ${escapeHtml(project.title)}">
+              <button type="button" class="project-card__media" data-open-modal="${escapeHtml(project.id)}" aria-label="${escapeHtml(detailLabel)} ${escapeHtml(project.title)}">
                 <img
                   src="${escapeHtml(project.image)}"
                   alt="${escapeHtml(project.imageAlt || project.title)}"
@@ -387,10 +549,10 @@
                 <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
                 <p class="project-card__desc">${escapeHtml(project.description)}</p>
                 <p class="project-card__role">${escapeHtml(project.role || '')}</p>
-                <ul class="project-card__tech" aria-label="Công nghệ sử dụng">${tags}</ul>
+                <ul class="project-card__tech">${tags}</ul>
                 <div class="project-card__actions">
                   <button type="button" class="project-action-btn project-action-btn--primary" data-open-modal="${escapeHtml(project.id)}">
-                    <span>Chi tiết</span>
+                    <span>${escapeHtml(detailLabel)}</span>
                     <i data-lucide="eye" aria-hidden="true"></i>
                   </button>
                   ${demoBtn}
@@ -407,6 +569,8 @@
       updateCarouselDots(filtered.length);
     }
 
+    rerenderProjectsFn = renderProjects;
+
     function updateCarouselDots(count) {
       if (!dotsContainer) return;
       if (count <= 1) {
@@ -416,7 +580,7 @@
       dotsContainer.innerHTML = Array.from({ length: count })
         .map(
           (_, i) =>
-            `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="Chuyển tới dự án ${i + 1}"></button>`
+            `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${i + 1}"></button>`
         )
         .join('');
 
@@ -431,7 +595,6 @@
       });
     }
 
-    // Sync active dot on horizontal scroll (mobile)
     grid.addEventListener(
       'scroll',
       () => {
@@ -455,7 +618,6 @@
       { passive: true }
     );
 
-    // Carousel arrows
     function scrollCarousel(dir) {
       const card = $('.project-card', grid);
       const step = card ? card.offsetWidth + 16 : 300;
@@ -464,12 +626,11 @@
     if (prevBtn) prevBtn.addEventListener('click', () => scrollCarousel(-1));
     if (nextBtn) nextBtn.addEventListener('click', () => scrollCarousel(1));
 
-    // Filter buttons
     if (filterContainer) {
       $$('.filter-btn', filterContainer).forEach((btn) => {
         btn.addEventListener('click', () => {
           const filter = btn.getAttribute('data-filter') || 'all';
-          if (filter === currentFilter) return;
+          if (filter === currentProjectFilter) return;
           $$('.filter-btn', filterContainer).forEach((b) => {
             const active = b === btn;
             b.classList.toggle('active', active);
@@ -480,12 +641,11 @@
       });
     }
 
-    // Modal open/close
-    function openModal(projectId, trigger) {
-      const project = PROJECTS.find((p) => p.id === projectId);
-      if (!project || !modal) return;
+    function populateModal(projectId) {
+      const rawProject = PROJECTS.find((p) => p.id === projectId);
+      if (!rawProject || !modal) return false;
+      const project = getLocalizedProject(rawProject);
 
-      lastTriggerEl = trigger || document.activeElement;
       const img = $('#modal-image');
       img.src = project.image;
       img.alt = project.imageAlt || project.title;
@@ -495,48 +655,55 @@
       $('#modal-title').textContent = project.title;
       $('#modal-desc').textContent = (project.details && project.details.overview) || project.description;
 
-      const highlightsEl = $('#modal-highlights');
       const highlights = (project.details && project.details.highlights) || [];
-      highlightsEl.innerHTML = highlights
+      $('#modal-highlights').innerHTML = highlights
         .map((item) => `<li><i data-lucide="check-circle-2" aria-hidden="true"></i>${escapeHtml(item)}</li>`)
         .join('');
 
-      const techEl = $('#modal-tech');
-      techEl.innerHTML = (project.technologies || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+      $('#modal-tech').innerHTML = (project.technologies || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
 
-      const disclaimerEl = $('#modal-disclaimer');
-      disclaimerEl.textContent =
-        (project.details && project.details.note) ||
-        'Dữ liệu khởi tạo — vui lòng cập nhật thông tin dự án trong assets/js/projects.js.';
+      $('#modal-disclaimer').textContent =
+        (project.details && project.details.note) || lookup('projects.modalDefaultNote');
 
       const actionsEl = $('#modal-actions');
       const demoAction = project.demoUrl
-        ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>Xem Live Demo</span><i data-lucide="external-link" aria-hidden="true"></i></a>`
-        : `<button type="button" class="btn btn-outline btn-disabled" aria-disabled="true" data-unconfigured-btn="Live Demo"><span>Live Demo — Đang cập nhật</span><i data-lucide="clock" aria-hidden="true"></i></button>`;
+        ? `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>${escapeHtml(lookup('projects.modalDemoLive'))}</span><i data-lucide="external-link" aria-hidden="true"></i></a>`
+        : `<button type="button" class="btn btn-outline btn-disabled" aria-disabled="true" data-unconfigured-btn="${escapeHtml(lookup('projects.modalDemoLabel'))}"><span>${escapeHtml(lookup('projects.modalDemoPending'))}</span><i data-lucide="clock" aria-hidden="true"></i></button>`;
 
       const repoAction = project.githubUrl
-        ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass"><i data-lucide="github" aria-hidden="true"></i><span>Xem mã nguồn</span></a>`
-        : `<button type="button" class="btn btn-glass btn-disabled" aria-disabled="true" data-unconfigured-btn="GitHub Repository"><i data-lucide="github" aria-hidden="true"></i><span>GitHub — Đang cập nhật</span></button>`;
+        ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass"><i data-lucide="github" aria-hidden="true"></i><span>${escapeHtml(lookup('projects.modalRepoLive'))}</span></a>`
+        : `<button type="button" class="btn btn-glass btn-disabled" aria-disabled="true" data-unconfigured-btn="${escapeHtml(lookup('projects.modalRepoLabel'))}"><i data-lucide="github" aria-hidden="true"></i><span>${escapeHtml(lookup('projects.modalRepoPending'))}</span></button>`;
 
       actionsEl.innerHTML = `${demoAction}${repoAction}`;
 
       $$('[data-unconfigured-btn]', actionsEl).forEach((b) => {
         b.addEventListener('click', () => {
-          showToast(`${b.getAttribute('data-unconfigured-btn')} chưa được gắn link trong assets/js/projects.js.`);
+          const fn = lookup('toasts.linkUnconfigured');
+          const lbl = b.getAttribute('data-unconfigured-btn');
+          showToast(typeof fn === 'function' ? fn(lbl) : lbl);
         });
       });
 
       refreshIcons();
+      return true;
+    }
+
+    updateModalContentFn = populateModal;
+
+    function openModal(projectId, trigger) {
+      if (!populateModal(projectId)) return;
+      openModalProjectId = projectId;
+      lastTriggerEl = trigger || document.activeElement;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('is-locked');
-
       const closeBtn = $('.modal__close', modal);
       if (closeBtn) closeBtn.focus();
     }
 
     function closeModal() {
       if (!modal || !modal.classList.contains('is-open')) return;
+      openModalProjectId = null;
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('is-locked');
@@ -574,7 +741,7 @@
     copyBtn.addEventListener('click', async () => {
       const email = CONFIG.email;
       if (!email) {
-        showToast('Email chưa được cấu hình trong assets/js/config.js.', 'error');
+        showToast(lookup('toasts.emailUnconfigured'), 'error');
         return;
       }
 
@@ -589,7 +756,6 @@
       }
 
       if (!copied) {
-        // Fallback for file:// or non-secure context
         const helper = document.createElement('textarea');
         helper.value = email;
         helper.style.position = 'fixed';
@@ -607,12 +773,14 @@
       if (copied) {
         const label = $('span', copyBtn);
         if (label) {
-          label.textContent = 'Copied!';
-          setTimeout(() => (label.textContent = 'Copy'), 1800);
+          label.textContent = lookup('contact.copied');
+          setTimeout(() => (label.textContent = lookup('contact.copy')), 1800);
         }
-        showToast(`Đã sao chép email: ${email}`);
+        const fn = lookup('toasts.emailCopied');
+        showToast(typeof fn === 'function' ? fn(email) : email);
       } else {
-        showToast(`Không thể tự động sao chép. Email: ${email}`, 'error');
+        const fn = lookup('toasts.emailCopyFail');
+        showToast(typeof fn === 'function' ? fn(email) : email, 'error');
       }
     });
   }
@@ -643,26 +811,21 @@
 
     function validateField(key) {
       const val = fields[key] ? fields[key].value.trim() : '';
-      if (key === 'name') {
-        if (val.length < 2) {
-          setError(key, 'Vui lòng nhập họ và tên (tối thiểu 2 ký tự).');
-          return false;
-        }
-      } else if (key === 'email') {
-        if (!EMAIL_REGEX.test(val)) {
-          setError(key, 'Vui lòng nhập địa chỉ email hợp lệ.');
-          return false;
-        }
-      } else if (key === 'subject') {
-        if (val.length < 3) {
-          setError(key, 'Vui lòng nhập chủ đề tin nhắn.');
-          return false;
-        }
-      } else if (key === 'message') {
-        if (val.length < 10) {
-          setError(key, 'Vui lòng nhập nội dung (tối thiểu 10 ký tự).');
-          return false;
-        }
+      if (key === 'name' && val.length < 2) {
+        setError(key, lookup('validation.name'));
+        return false;
+      }
+      if (key === 'email' && !EMAIL_REGEX.test(val)) {
+        setError(key, lookup('validation.email'));
+        return false;
+      }
+      if (key === 'subject' && val.length < 3) {
+        setError(key, lookup('validation.subject'));
+        return false;
+      }
+      if (key === 'message' && val.length < 10) {
+        setError(key, lookup('validation.message'));
+        return false;
       }
       setError(key, '');
       return true;
@@ -685,13 +848,13 @@
       if (!valid) {
         const firstInvalid = Object.keys(fields).find((key) => fields[key].classList.contains('is-invalid'));
         if (firstInvalid && fields[firstInvalid]) fields[firstInvalid].focus();
-        showToast('Vui lòng kiểm tra lại thông tin đã nhập.', 'error');
+        showToast(lookup('validation.checkForm'), 'error');
         return;
       }
 
       const targetEmail = CONFIG.email;
       if (!targetEmail) {
-        showToast('Email nhận tin chưa được cấu hình trong assets/js/config.js.', 'error');
+        showToast(lookup('toasts.emailReceiverUnconfigured'), 'error');
         return;
       }
 
@@ -700,23 +863,23 @@
       const subject = fields.subject.value.trim();
       const message = fields.message.value.trim();
 
+      const greetFn = lookup('mail.greeting');
       const mailBody = [
-        `Xin chào ${CONFIG.brandName || 'Hạnh Đinho'},`,
+        typeof greetFn === 'function' ? greetFn(CONFIG.brandName || 'Hạnh Đinho') : `Hi ${CONFIG.brandName || 'Hanh Dinh'},`,
         '',
         message,
         '',
         '---',
-        `Người gửi: ${name}`,
-        `Email liên hệ: ${senderEmail}`
+        `${lookup('mail.sender')}: ${name}`,
+        `${lookup('mail.senderEmail')}: ${senderEmail}`
       ].join('\n');
 
       const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(
         `[Portfolio] ${subject}`
       )}&body=${encodeURIComponent(mailBody)}`;
 
-      // Trigger default mail app — never fake server success
       window.location.href = mailtoUrl;
-      showToast('Đang mở ứng dụng email mặc định với nội dung bạn đã soạn.');
+      showToast(lookup('toasts.openingMail'));
     });
   }
 
@@ -795,7 +958,7 @@
     initContactForm();
     initScrollReveal();
     initHeroParticles();
-    refreshIcons();
+    initLanguage();
+    applyLanguage(currentLang, false);
   });
 })();
-

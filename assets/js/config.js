@@ -10,7 +10,7 @@ window.PORTFOLIO_CONFIG = {
   brandName: 'Hạnh Đinho',
   englishName: 'Hanh Dinh',
   role: 'Full-stack Developer',
-  subRole: 'Backend-oriented Full-stack Developer',
+  subRole: 'Làm web trọn gói • Hà Nội',
   slogan: 'Code. Create. Inspire.',
 
   // Đổi thành true khi bạn sẵn sàng nhận cơ hội mới
@@ -20,7 +20,7 @@ window.PORTFOLIO_CONFIG = {
   email: 'your-email@example.com',
   isEmailPlaceholder: true,
   phone: '[Số điện thoại của bạn]',
-  location: '[Thành phố, Việt Nam]',
+  location: 'Hà Nội, Việt Nam',
   currentJobPeriod: '[Tháng/Năm bắt đầu] – Hiện tại',
 
   // Mạng xã hội (để chuỗi rỗng "" nếu chưa muốn gắn liên kết)
@@ -38,7 +38,7 @@ window.PORTFOLIO_CONFIG = {
   seo: {
     title: 'Hạnh Đinho (Hanh Dinh) — Full-stack Developer',
     description:
-      'Portfolio của Hạnh Đinho — Backend-oriented Full-stack Developer tập trung vào PHP, Laravel, MySQL, Redis, Docker và các công nghệ web hiện đại.'
+      'Portfolio của Hạnh Đinho — Full-stack Developer tại Hà Nội. Nhận làm website, hệ thống quản lý, thanh toán QR, triển khai server và tích hợp AI.'
   }
 };
 
