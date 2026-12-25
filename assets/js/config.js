@@ -21,7 +21,7 @@ window.PORTFOLIO_CONFIG = {
   isEmailPlaceholder: false,
   phone: '0357158197',
   location: 'Hà Nội, Việt Nam',
-  currentJobPeriod: '+2 năm kinh nghiệm • Hiện tại',
+  currentJobPeriod: '2 năm kinh nghiệm • Hiện tại',
 
   // Mạng xã hội (để chuỗi rỗng "" nếu chưa muốn gắn liên kết)
   socials: {

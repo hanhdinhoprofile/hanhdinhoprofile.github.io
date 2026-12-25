@@ -96,7 +96,7 @@ window.PORTFOLIO_PROJECTS = [
     imageAlt: 'Minh họa nền tảng tích hợp và tạo nội dung AI Studio',
     categories: ['web-development', 'ai', 'automation'],
     categoryLabel: 'Phát triển Web • AI Integration',
-    technologies: ['AI APIs', 'Laravel', 'React', 'Queue', 'Docker'],
+    technologies: ['React', 'Node.js', 'AI APIs', 'Queue', 'Docker'],
     role: 'Vai trò: Phát triển Backend & tích hợp AI',
     details: {
       overview:
@@ -137,18 +137,17 @@ window.PORTFOLIO_PROJECTS = [
     imageAlt: 'Minh họa hệ thống chuyển văn bản thành giọng nói TTS Service',
     categories: ['ai', 'backend', 'saas'],
     categoryLabel: 'AI • Backend • API',
-    technologies: ['REST API', 'TTS Engines', 'Queue', 'Redis', 'Docker'],
+    technologies: ['React', 'Node.js', 'TTS Engines', 'REST API', 'Docker'],
     role: 'Vai trò: Thiết kế API & tích hợp dịch vụ TTS',
     details: {
       overview:
-        'Hệ thống Text-to-Speech (tts.eplapp.com) cho phép kết nối linh hoạt nhiều nhà cung cấp giọng đọc AI qua một API thống nhất.',
+        'Hệ thống Text-to-Speech cho phép kết nối linh hoạt nhiều nhà cung cấp giọng đọc AI qua một API thống nhất.',
       highlights: [
         'Tích hợp nhiều dịch vụ TTS qua cùng một giao diện',
         'Tự động xử lý & lưu trữ file âm thanh',
         'Quản lý hạn mức, hàng đợi và trạng thái tác vụ',
         'Triển khai ổn định bằng Docker'
       ],
-      note: 'Hệ thống triển khai tại tts.eplapp.com.'
     },
     en: {
       description:
@@ -158,14 +157,13 @@ window.PORTFOLIO_PROJECTS = [
       role: 'Role: API Design & TTS Integration',
       details: {
         overview:
-          'Text-to-Speech platform (tts.eplapp.com) unifying multiple AI voice providers behind a single reliable API.',
+          'Text-to-Speech platform unifying multiple AI voice providers behind a single reliable API.',
         highlights: [
           'Multi-provider TTS adapter architecture',
           'Automated audio synthesis & storage',
           'Job queue, status tracking & quota control',
           'Containerized deployment with Docker'
         ],
-        note: 'Deployed at tts.eplapp.com.'
       }
     },
     demoUrl: '',
@@ -184,14 +182,13 @@ window.PORTFOLIO_PROJECTS = [
     role: 'Vai trò: Xây dựng luồng tự động hóa & xử lý video',
     details: {
       overview:
-        'Công cụ tự động hóa sản xuất video tin tức (videotintucbao.eplapp.com) từ nội dung báo chí, ghép giọng đọc AI, hình ảnh và phụ đề tự động.',
+        'Công cụ tự động hóa sản xuất video tin tức từ nội dung báo chí, ghép giọng đọc AI, hình ảnh và phụ đề tự động.',
       highlights: [
         'Tự động chuyển bài viết thành kịch bản video',
         'Tạo giọng đọc AI & đồng bộ phụ đề chính xác',
         'Tự động dựng khung hình, âm thanh & xuất video',
         'Giảm mạnh thời gian sản xuất nội dung thủ công'
       ],
-      note: 'Hệ thống triển khai tại videotintucbao.eplapp.com.'
     },
     en: {
       description:
@@ -201,14 +198,13 @@ window.PORTFOLIO_PROJECTS = [
       role: 'Role: Automation Pipeline & Video Processing',
       details: {
         overview:
-          'News video automation platform (videotintucbao.eplapp.com) combining AI voiceover, media assets, and synchronized subtitles.',
+          'News video automation platform combining AI voiceover, media assets, and synchronized subtitles.',
         highlights: [
           'Article-to-video script automation',
           'AI narration with synced subtitles',
           'Automated rendering, audio & export flow',
           'Dramatically cuts manual editing time'
         ],
-        note: 'Deployed at videotintucbao.eplapp.com.'
       }
     },
     demoUrl: '',
@@ -227,14 +223,13 @@ window.PORTFOLIO_PROJECTS = [
     role: 'Vai trò: Phát triển hệ thống realtime & phòng chơi',
     details: {
       overview:
-        'Hệ thống game tương tác realtime với livestream TikTok (tiktoklivegame.eplapp.com), hỗ trợ quản lý phòng chơi, sự kiện người xem và overlay hiển thị mượt.',
+        'Hệ thống game tương tác realtime với livestream TikTok, hỗ trợ quản lý phòng chơi, sự kiện người xem và overlay hiển thị mượt.',
       highlights: [
         'Đồng bộ sự kiện livestream theo thời gian thực',
         'Quản lý phòng chơi và trạng thái người tham gia',
         'Overlay hiển thị gọn nhẹ, tối ưu khi phát trực tiếp',
         'Hoạt động ổn định khi có tương tác liên tục'
       ],
-      note: 'Hệ thống triển khai tại tiktoklivegame.eplapp.com.'
     },
     en: {
       description:
@@ -244,14 +239,13 @@ window.PORTFOLIO_PROJECTS = [
       role: 'Role: Real-time System & Room Logic',
       details: {
         overview:
-          'Real-time interactive game system for TikTok Live (tiktoklivegame.eplapp.com), managing game rooms, viewer events, and live overlays.',
+          'Real-time interactive game system for TikTok Live, managing game rooms, viewer events, and live overlays.',
         highlights: [
           'Real-time livestream event synchronization',
           'Room & player state management',
           'Lightweight stream-ready overlay UI',
           'Resilient under continuous viewer bursts'
         ],
-        note: 'Deployed at tiktoklivegame.eplapp.com.'
       }
     },
     demoUrl: '',
