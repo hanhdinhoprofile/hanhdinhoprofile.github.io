@@ -572,39 +572,56 @@
       const items = $$('.project-stack-item', grid);
       if (!items.length) return;
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        items.forEach((item) => {
-          const card = $('.project-card', item);
-          if (card) {
-            card.style.setProperty('--stack-scale', '1');
-            card.style.setProperty('--stack-dim', '0');
-          }
-        });
-        return;
-      }
-
       const baseTop = parseFloat(getComputedStyle(items[0]).top) || 88;
       const stepPx = items.length > 1
         ? Math.max((parseFloat(getComputedStyle(items[1]).top) || baseTop + 20) - baseTop, 10)
         : 20;
 
+      const gridRect = grid.getBoundingClientRect();
+      const padBottom = parseFloat(getComputedStyle(grid).paddingBottom) || 0;
+      const contentBottom = gridRect.bottom - padBottom;
+
+      const stickyTops = items.map((item, idx) => parseFloat(getComputedStyle(item).top) || baseTop + idx * stepPx);
       const rects = items.map((item) => item.getBoundingClientRect());
-      const heights = items.map((item) => item.offsetHeight || rects[0].height || 360);
+      const heights = items.map((item, idx) => item.offsetHeight || rects[idx].height || 360);
+
+      // Keep the entire stacked deck locked in order as it exits upward past the container bottom
+      let exitBottom = 0;
+      for (let i = 0; i < items.length; i += 1) {
+        exitBottom = Math.max(exitBottom, stickyTops[i] + heights[i]);
+      }
+      const exitShift = Math.max(0, exitBottom - contentBottom);
+      const exitYs = items.map((_, i) => {
+        if (exitShift <= 0) return 0;
+        const desiredTop = stickyTops[i] - exitShift;
+        return Math.min(0, desiredTop - rects[i].top);
+      });
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       for (let i = 0; i < items.length; i += 1) {
         const card = $('.project-card', items[i]);
         if (!card) continue;
 
+        card.style.setProperty('--stack-exit', `${exitYs[i].toFixed(2)}px`);
+
+        if (reduceMotion) {
+          card.style.setProperty('--stack-scale', '1');
+          card.style.setProperty('--stack-dim', '0');
+          continue;
+        }
+
         let coveredDepth = 0;
-        const rectI = rects[i];
+        const visualTopI = rects[i].top + exitYs[i];
+        const visualBottomI = visualTopI + heights[i];
         const travel = Math.max(heights[i] - stepPx, 120);
 
         for (let j = i + 1; j < items.length; j += 1) {
-          const rectJ = rects[j];
-          const stickyTopJ = baseTop + j * stepPx;
+          const visualTopJ = rects[j].top + exitYs[j];
+          const stickyTopJ = stickyTops[j];
           // Progress from 0 (when card j starts overlapping card i) to 1 (when card j hits its sticky offset)
-          if (rectJ.top < rectI.bottom) {
-            const p = (rectI.bottom - rectJ.top) / Math.max(rectI.bottom - stickyTopJ, travel);
+          if (visualTopJ < visualBottomI) {
+            const p = (visualBottomI - visualTopJ) / Math.max(visualBottomI - stickyTopJ, travel);
             coveredDepth += Math.max(0, Math.min(1, p));
           }
         }

@@ -1694,7 +1694,7 @@ code {
     var(--bg-card);
   overflow: hidden;
   transform-origin: center top;
-  transform: translate3d(0, 0, 0) scale(var(--stack-scale, 1));
+  transform: translate3d(0, var(--stack-exit, 0px), 0) scale(var(--stack-scale, 1));
   box-shadow:
     0 -14px 36px rgba(0, 0, 0, 0.34),
     0 24px 60px rgba(0, 0, 0, 0.44);

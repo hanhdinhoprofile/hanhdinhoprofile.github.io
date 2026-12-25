@@ -10,7 +10,7 @@ window.PORTFOLIO_CONFIG = {
   brandName: 'Hạnh Đinho',
   englishName: 'Hanh Dinh',
   role: 'Full-stack Developer',
-  subRole: 'Web, Tool & Giải pháp AI • Remote toàn quốc',
+  subRole: 'Website, phần mềm & giải pháp công nghệ • Toàn quốc',
   slogan: 'Code. Create. Inspire.',
 
   // Đổi thành true khi bạn sẵn sàng nhận cơ hội mới
@@ -38,7 +38,7 @@ window.PORTFOLIO_CONFIG = {
   seo: {
     title: 'Hạnh Đinho (Hanh Dinh) — Full-stack Developer',
     description:
-      'Portfolio của Hạnh Đinho — Full-stack Developer tại Hà Nội. Nhận làm website, hệ thống quản lý, thanh toán QR, triển khai server và tích hợp AI.'
+      'Portfolio của Hạnh Đinho — Full-stack Developer tại Hà Nội. Xây dựng website, ứng dụng web, hệ thống quản trị & Backend, thanh toán QR, triển khai máy chủ và tích hợp AI.'
   }
 };
 
